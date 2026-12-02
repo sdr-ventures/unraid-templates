@@ -23,6 +23,10 @@
 
   THE TOKEN. KB_EMBEDDER_TOKEN ships blank. Use 32 or more random characters and give the same
   value to kw-core as its embedder bearer. The container exits 2 if it is blank or short.
+
+  USAGE REPORTS (kb-service 0.146.0 and later). With KB_USAGE_URL and KB_USAGE_TOKEN both set,
+  each model call is reported to kb-service after it is made: group, status, tokens and
+  milliseconds, nothing of the input. A slow or failing kb-service never fails or delays a call.
 -->
 <Container version="2">
   <Name>kw-embedder</Name>
@@ -46,4 +50,6 @@
   <Config Name="KB_EMBED_BASE_URL" Target="KB_EMBED_BASE_URL" Default="" Mode="" Description="REQUIRED. OpenAI-style embeddings endpoint of the model server on the same internal network, ending in /v1." Type="Variable" Display="always" Required="true" Mask="false"></Config>
   <Config Name="KB_EMBED_MODEL" Target="KB_EMBED_MODEL" Default="qwen3-embedding:0.6b" Mode="" Description="REQUIRED. Embedding model name as the model server lists it." Type="Variable" Display="always" Required="true" Mask="false">qwen3-embedding:0.6b</Config>
   <Config Name="KB_EMBED_API_KEY" Target="KB_EMBED_API_KEY" Default="" Mode="" Description="Optional. Key for the model server above, sent as its bearer token. Blank if the model server takes none." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="KB_USAGE_URL" Target="KB_USAGE_URL" Default="" Mode="" Description="Optional (kb-service 0.146.0 and later). Base URL of kb-service, to report each model call (group, status, tokens, milliseconds; nothing of the input) into its model_calls. Either this or KB_USAGE_TOKEN blank: nothing reported. kb-service must be reachable from this container's network (on kw-extractor through HTTP_PROXY when set)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="KB_USAGE_TOKEN" Target="KB_USAGE_TOKEN" Default="" Mode="" Description="Optional (kb-service 0.146.0 and later). The kb usage persona's bearer: it may only post model-call rows. Either this or KB_USAGE_URL blank: nothing reported." Type="Variable" Display="advanced" Required="false" Mask="true"/>
 </Container>

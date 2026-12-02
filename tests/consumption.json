@@ -310,7 +310,8 @@
       "KB_EXPORT_DIR": "kb-service nightly export (kb_export(), not in slice 1; KB_Stack_Stage0_Design.md sections 1 and 6): writes the plain-file export the restore drill rebuilds from",
       "KB_ASSETS_DIR": "kb-service slice 2 (kb_put_file, not in slice 1; KB_Stack_Stage0_Design.md sections 1 and 6): stores uploaded originals",
       "/assets": "kb-service slice 2 (kb_put_file, not in slice 1): uploaded originals on the kb share; the nightly rsync and Backup Admin's coverage already include it",
-      "/export": "kb-service nightly export (kb_export(), not in slice 1): the export folder; the nightly rsync and Backup Admin's coverage already include it"
+      "/export": "kb-service nightly export (kb_export(), not in slice 1): the export folder; the nightly rsync and Backup Admin's coverage already include it",
+      "KB_USAGE_POSTERS": "kb-service PR #335 (release 0.146.0, not yet tagged; the pinned image does not read it) at 20bfa81: kb_service/config.py:109 _names(env, \"KB_USAGE_POSTERS\", \"\"); kb_service/model_calls.py:57 refuses POST /v1/model-calls to anyone else (403) and kb_service/app.py:180 refuses such a persona every other route"
     }
   },
   "kb-redis": {
@@ -435,7 +436,10 @@
       "KB_EMBED_API_KEY": "reads KB_EMBED_API_KEY in https://github.com/sdr-ventures/kb-service at v0.145.0: kb_service/config.py:156 env.get(\"KB_EMBED_API_KEY\", \"\") (the model server key); embedder_app.py:58 passes it to kb_service/embed.py:24, which sends it as a bearer token only when set"
     },
     "paths": {},
-    "declared_for": {}
+    "declared_for": {
+      "KB_USAGE_URL": "kb-service PR #335 (release 0.146.0, not yet tagged; the pinned image does not read it) at 20bfa81: kb_service/config.py:162 env.get(\"KB_USAGE_URL\", \"\"); kb_service/embedder_app.py:59 reports each call only when it and KB_USAGE_TOKEN are set (kb_service/usage_report.py reporter)",
+      "KB_USAGE_TOKEN": "kb-service PR #335 (release 0.146.0, not yet tagged; the pinned image does not read it) at 20bfa81: kb_service/config.py:163 env.get(\"KB_USAGE_TOKEN\", \"\"); kb_service/embedder_app.py:59 hands it to the reporter, which sends it as the bearer"
+    }
   },
   "kw-extractor": {
     "no_local_consumer": false,
@@ -452,7 +456,10 @@
       "NO_PROXY": "reads NO_PROXY via the HTTP library, no app-code lookup: httpx 0.28.1 (httpx/_utils.py):37 getproxies() and :47 proxy_info.get(\"no\") split on commas, for the router client at kb_service/extractor_app.py:61 in https://github.com/sdr-ventures/kb-service at v0.145.0"
     },
     "paths": {},
-    "declared_for": {}
+    "declared_for": {
+      "KB_USAGE_URL": "kb-service PR #335 (release 0.146.0, not yet tagged; the pinned image does not read it) at 20bfa81: kb_service/config.py:238 env.get(\"KB_USAGE_URL\", \"\"); kb_service/extractor_app.py:126 reports each call only when it and KB_USAGE_TOKEN are set (kb_service/usage_report.py reporter)",
+      "KB_USAGE_TOKEN": "kb-service PR #335 (release 0.146.0, not yet tagged; the pinned image does not read it) at 20bfa81: kb_service/config.py:239 env.get(\"KB_USAGE_TOKEN\", \"\"); kb_service/extractor_app.py:126 hands it to the reporter, which sends it as the bearer"
+    }
   },
   "kb-runner": {
     "no_local_consumer": false,
