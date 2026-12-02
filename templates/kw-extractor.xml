@@ -32,6 +32,10 @@
 
   THE TOKEN. KB_EXTRACTOR_TOKEN ships blank. Use 32 or more random characters and give the same
   value to kw-core as its extractor bearer. The container exits 2 if it is blank or short.
+
+  USAGE REPORTS (kb-service 0.146.0 and later). With KB_USAGE_URL and KB_USAGE_TOKEN both set,
+  each model call is reported to kb-service after it is made: group, status, tokens and
+  milliseconds, nothing of the input. A slow or failing kb-service never fails or delays a call.
 -->
 <Container version="2">
   <Name>kw-extractor</Name>
@@ -60,4 +64,6 @@
   <Config Name="KB_EXTRACT_BACKUP_MODEL" Target="KB_EXTRACT_BACKUP_MODEL" Default="" Mode="" Description="Model name the backup run asks the router for, when KB_EXTRACT_BACKUP_KEY is set. Blank: the app asks for claude-haiku. Set it only if the router lists another name." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="HTTP_PROXY" Target="HTTP_PROXY" Default="" Mode="" Description="Optional. Egress proxy URL, for example http://proxy.example:3128, when the router is outside the internal network. Blank means a direct connection." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="NO_PROXY" Target="NO_PROXY" Default="" Mode="" Description="Optional. Comma-separated hosts that skip HTTP_PROXY, such as the router's own name. Blank means none." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="KB_USAGE_URL" Target="KB_USAGE_URL" Default="" Mode="" Description="Optional (kb-service 0.146.0 and later). Base URL of kb-service, to report each model call (group, status, tokens, milliseconds; nothing of the input) into its model_calls. Either this or KB_USAGE_TOKEN blank: nothing reported. kb-service must be reachable from this container's network (on kw-extractor through HTTP_PROXY when set)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="KB_USAGE_TOKEN" Target="KB_USAGE_TOKEN" Default="" Mode="" Description="Optional (kb-service 0.146.0 and later). The kb usage persona's bearer: it may only post model-call rows. Either this or KB_USAGE_URL blank: nothing reported." Type="Variable" Display="advanced" Required="false" Mask="true"/>
 </Container>
