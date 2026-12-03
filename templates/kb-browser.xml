@@ -43,9 +43,9 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/microsoft/playwright-python/issues</Support>
   <Project>https://github.com/microsoft/playwright-python</Project>
-  <Overview>Headless Chromium collector for the knowledge base: opens a sponsor's script-rendered notice list and saves the notice PDFs into the drop folder. robots.txt first, at least 5 s between requests, full stop at the first challenge, 403, 429 or 5xx; it never tries to pass a bot check. Idle until run: docker exec the container with python /app/collect.py and the sponsor name. Needs the Collector folder (holds collect.py) and the Inbox folder.</Overview>
+  <Overview>Headless Chromium collector for the knowledge base: opens a sponsor's script-rendered notice list and saves the notice PDFs into the drop folder. robots.txt first, at least 5 s between requests, full stop at the first challenge, 403, 429 or 5xx; it never tries to pass a bot check. Idle until run: docker exec the container with python /app/collect.py and the sponsor name. Needs the Collector folder (holds collect.py) and the Inbox folder. FLAGS THE CONTAINER NEEDS: Extra Parameters ships empty (repo rule), so add after import: --user 99:100 (writes the Inbox as the share owner) --read-only --tmpfs /tmp:size=256m -e HOME=/tmp (a read-only root leaves Chromium no other writable profile folder) --shm-size=512m (Chromium crashes on the default 64 MB shared memory) --cap-drop=ALL --security-opt no-new-privileges --cpus=1 --memory=1g --restart=unless-stopped. Network: set it to the same user-defined network as kb-service. No Docker socket, not privileged.</Overview>
   <Description>Idle headless-browser collector for the knowledge base's fund notices; run on demand with docker exec.</Description>
-  <Category>Productivity: Tools:Utilities</Category>
+  <Category>Tools:</Category>
   <WebUI/>
   <TemplateURL>https://raw.githubusercontent.com/sdr-ventures/unraid-templates/main/templates/kb-browser.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/sdr-ventures/unraid-templates/main/icons/kb-browser.png</Icon>

@@ -7,5 +7,14 @@
     "kb-webui": [{"type": "Variable", "target": "FORWARDED_ALLOW_IPS", "why": "the address of the reverse proxy in front of that host"}],
     "kb-learn": [{"type": "Path", "target": "/facts", "why": "the host's own facts folder"}]
   },
-  "tz_not_yet_declared": ["kb-postgres", "kb-redis", "kb-litellm", "kb-embed", "kb-service", "kb-webui", "kb-browser", "kb-ingest", "kb-learn", "kw-extractor", "kw-embedder"]
+  "tz_not_yet_declared": ["kb-postgres", "kb-redis", "kb-litellm", "kb-embed", "kb-webui", "kb-browser", "kb-ingest"],
+  "tz_not_yet_why": {
+    "kb-postgres": "the cluster keeps the time zone initdb wrote into its config, so the variable would not change a live database",
+    "kb-redis": "alpine image without zone files: the variable is ignored",
+    "kb-litellm": "image zone files and a read of TZ not checked",
+    "kb-embed": "ollama image: zone files not checked",
+    "kb-webui": "open-webui image: zone files and a read of TZ not checked (the start-up peer check PR touches this template)",
+    "kb-browser": "playwright image: zone files not checked; the collector script is not in a pinned repo",
+    "kb-ingest": "worker prints no local times, so the variable would change nothing visible"
+  }
 }
