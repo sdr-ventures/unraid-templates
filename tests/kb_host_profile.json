@@ -3,9 +3,11 @@
   "containers": ["kb-postgres", "kb-redis", "kb-litellm", "kb-embed", "kb-service", "kb-webui", "kb-browser", "kb-ingest", "kb-runner", "kb-learn", "kw-extractor", "kw-embedder"],
   "per_host": {
     "kb-postgres": [{"type": "ExtraParams", "target": "--network", "why": "its own address on the backbone network; both hosts' databases run at once"}],
-    "kb-service": [{"type": "Variable", "target": "KB_WATCHDOG_PING_URL", "why": "each host pings its own health check"}],
-    "kb-webui": [{"type": "Variable", "target": "FORWARDED_ALLOW_IPS", "why": "the address of the reverse proxy in front of that host"}],
-    "kb-learn": [{"type": "Path", "target": "/facts", "why": "the host's own facts folder"}]
+    "kb-service": [{"type": "Variable", "target": "KB_WATCHDOG_PING_URL", "why": "each host pings its own health check"}, {"type": "Path", "target": "/facts", "why": "the host's own facts folder (kb_db_role, start-up peer check)"}],
+    "kb-webui": [{"type": "Variable", "target": "FORWARDED_ALLOW_IPS", "why": "the address of the reverse proxy in front of that host"}, {"type": "Path", "target": "/facts", "why": "the host's own facts folder (kb_db_role, start-up peer check)"}],
+    "kb-learn": [{"type": "Path", "target": "/facts", "why": "the host's own facts folder"}],
+    "kw-embedder": [{"type": "Path", "target": "/facts", "why": "the host's own facts folder (kb_db_role, start-up peer check)"}],
+    "kw-extractor": [{"type": "Path", "target": "/facts", "why": "the host's own facts folder (kb_db_role, start-up peer check)"}]
   },
   "tz_not_yet_declared": ["kb-postgres", "kb-redis", "kb-litellm", "kb-embed", "kb-service", "kb-webui", "kb-browser", "kb-ingest", "kb-learn", "kw-extractor", "kw-embedder"]
 }

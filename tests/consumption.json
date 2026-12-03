@@ -266,6 +266,12 @@
     },
     "paths": {
       "/app/backend/data": "reads /app/backend/data as the default DATA_DIR in open-webui v0.13.4: backend/open_webui/env.py:220"
+    },
+    "declared_for": {
+      "KB_PEER_CHECK": "kb-service PR #342 (branch peer-check, kb task 515; not in a release yet): reads $KB_PEER_CHECK; scripts/webui_peer_check.sh, mounted at /kb-peer and run from this template's PostArgs; only the value on turns the check on",
+      "KB_PEER_MAX_AGE": "kb-service PR #342 (branch peer-check, kb task 515; not in a release yet): reads $KB_PEER_MAX_AGE; scripts/webui_peer_check.sh, mounted at /kb-peer and run from this template's PostArgs; blank means 900 seconds",
+      "/facts": "kb-service PR #342 (branch peer-check, kb task 515; not in a release yet): reads /facts/kb_db_role (KB_PEER_FACTS, default /facts); scripts/webui_peer_check.sh, mounted at /kb-peer and run from this template's PostArgs",
+      "/kb-peer": "kb-service PR #342 (branch peer-check, kb task 515; not in a release yet): reads /kb-peer/webui_peer_check.sh, run by this template's PostArgs when KB_PEER_CHECK is on"
     }
   },
   "kb-service": {
@@ -311,7 +317,10 @@
       "KB_EXPORT_DIR": "kb-service nightly export (kb_export(), not in slice 1; KB_Stack_Stage0_Design.md sections 1 and 6): writes the plain-file export the restore drill rebuilds from",
       "KB_ASSETS_DIR": "kb-service slice 2 (kb_put_file, not in slice 1; KB_Stack_Stage0_Design.md sections 1 and 6): stores uploaded originals",
       "/assets": "kb-service slice 2 (kb_put_file, not in slice 1): uploaded originals on the kb share; the nightly rsync and Backup Admin's coverage already include it",
-      "/export": "kb-service nightly export (kb_export(), not in slice 1): the export folder; the nightly rsync and Backup Admin's coverage already include it"
+      "/export": "kb-service nightly export (kb_export(), not in slice 1): the export folder; the nightly rsync and Backup Admin's coverage already include it",
+      "KB_PEER_CHECK": "kb-service PR #342 (branch peer-check, kb task 515; not in a release yet): reads $KB_PEER_CHECK; kb_service/peercheck.py allowed() and refusal(), called from kb_service/__main__.py main() for KB_MODE library; only the value on turns the check on",
+      "KB_PEER_MAX_AGE": "kb-service PR #342 (branch peer-check, kb task 515; not in a release yet): reads $KB_PEER_MAX_AGE; kb_service/peercheck.py allowed() and refusal(), called from kb_service/__main__.py main() for KB_MODE library; blank means 900 seconds",
+      "/facts": "kb-service PR #342 (branch peer-check, kb task 515; not in a release yet): reads /facts/kb_db_role (KB_PEER_FACTS, default /facts); kb_service/peercheck.py allowed() and refusal(), called from kb_service/__main__.py main() for KB_MODE library"
     }
   },
   "kb-redis": {
@@ -438,7 +447,11 @@
       "KB_USAGE_TOKEN": "reads KB_USAGE_TOKEN in https://github.com/sdr-ventures/kb-service at v0.147.0: kb_service/config.py:163 env.get(\"KB_USAGE_TOKEN\", \"\"); kb_service/embedder_app.py:59 hands it to the reporter, which sends it as the bearer"
     },
     "paths": {},
-    "declared_for": {}
+    "declared_for": {
+      "KB_PEER_CHECK": "kb-service PR #342 (branch peer-check, kb task 515; not in a release yet): reads $KB_PEER_CHECK; kb_service/peercheck.py allowed() and refusal(), called from kb_service/__main__.py main() for KB_MODE embedder; only the value on turns the check on",
+      "KB_PEER_MAX_AGE": "kb-service PR #342 (branch peer-check, kb task 515; not in a release yet): reads $KB_PEER_MAX_AGE; kb_service/peercheck.py allowed() and refusal(), called from kb_service/__main__.py main() for KB_MODE embedder; blank means 900 seconds",
+      "/facts": "kb-service PR #342 (branch peer-check, kb task 515; not in a release yet): reads /facts/kb_db_role (KB_PEER_FACTS, default /facts); kb_service/peercheck.py allowed() and refusal(), called from kb_service/__main__.py main() for KB_MODE embedder"
+    }
   },
   "kw-extractor": {
     "no_local_consumer": false,
@@ -457,7 +470,11 @@
       "KB_USAGE_TOKEN": "reads KB_USAGE_TOKEN in https://github.com/sdr-ventures/kb-service at v0.147.0: kb_service/config.py:239 env.get(\"KB_USAGE_TOKEN\", \"\"); kb_service/extractor_app.py:126 hands it to the reporter, which sends it as the bearer"
     },
     "paths": {},
-    "declared_for": {}
+    "declared_for": {
+      "KB_PEER_CHECK": "kb-service PR #342 (branch peer-check, kb task 515; not in a release yet): reads $KB_PEER_CHECK; kb_service/peercheck.py allowed() and refusal(), called from kb_service/__main__.py main() for KB_MODE extractor; only the value on turns the check on",
+      "KB_PEER_MAX_AGE": "kb-service PR #342 (branch peer-check, kb task 515; not in a release yet): reads $KB_PEER_MAX_AGE; kb_service/peercheck.py allowed() and refusal(), called from kb_service/__main__.py main() for KB_MODE extractor; blank means 900 seconds",
+      "/facts": "kb-service PR #342 (branch peer-check, kb task 515; not in a release yet): reads /facts/kb_db_role (KB_PEER_FACTS, default /facts); kb_service/peercheck.py allowed() and refusal(), called from kb_service/__main__.py main() for KB_MODE extractor"
+    }
   },
   "kb-runner": {
     "no_local_consumer": false,
