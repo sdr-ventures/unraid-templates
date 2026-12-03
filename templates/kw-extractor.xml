@@ -54,6 +54,7 @@
   <ExtraParams/>
   <DateInstalled/>
   <Description>Statement reader for the finance platform. No data kept.</Description>
+  <Config Name="TZ" Target="TZ" Default="America/Chicago" Mode="" Description="Time zone for the log time stamps (the process's local time). Central by default; the application names its own zones where it needs a fixed one." Type="Variable" Display="advanced" Required="false" Mask="false">America/Chicago</Config>
   <Config Name="KB_MODE" Target="KB_MODE" Default="extractor" Mode="" Description="REQUIRED. Run the extractor engine only. Leave extractor." Type="Variable" Display="always" Required="true" Mask="false">extractor</Config>
   <Config Name="KB_EXTRACTOR_TOKEN" Target="KB_EXTRACTOR_TOKEN" Default="" Mode="" Description="REQUIRED. Bearer kw-core presents. 32 or more random characters." Type="Variable" Display="always" Required="true" Mask="true"/>
   <Config Name="LITELLM_URL" Target="LITELLM_URL" Default="" Mode="" Description="REQUIRED. Base URL of the model router, for example http://router:4000." Type="Variable" Display="always" Required="true" Mask="false"/>
