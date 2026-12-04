@@ -179,7 +179,10 @@ DOCKER_SOCKET_BY_DESIGN = frozenset({"kw-ops-proxy"})
 # (ExtraParams, operator-owned) runs it, and the PostArgs holds no shell expansion. kb-browser is an
 # idle collector started on demand with docker exec, so its PostArgs is `sleep infinity` (no expansion).
 # kb-learn runs the kb-service image's learning pass, so its PostArgs is `python -m kb_service.learn` (no expansion).
-POSTARGS_BY_DESIGN = frozenset({"gambit-loop", "kb-redis", "kb-litellm", "kb-browser", "kw-proxy", "kb-learn"})
+# kb-webui runs an sh line that starts the image CMD (bash start.sh) at once, or with KB_PEER_CHECK=on first its
+# mounted start-up peer check (kb task 515); it expands only $KB_PEER_CHECK, which it declares.
+POSTARGS_BY_DESIGN = frozenset({"gambit-loop", "kb-redis", "kb-litellm", "kb-browser", "kw-proxy", "kb-learn",
+                                "kb-webui"})
 
 # The privilege-posture rules are fleet policy, so a template that needs one is listed here
 # with the reason, and the entry is the review. Every list is empty today. An entry must name
