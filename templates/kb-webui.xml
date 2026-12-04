@@ -39,6 +39,8 @@
   with KB_PEER_CHECK anything but on it runs bash start.sh at once, as before; with on it runs the
   kb-service repo's scripts/webui_peer_check.sh (mounted at /kb-peer), which checks this host's
   kb_db_role fact and then runs bash start.sh, or logs REFUSED and exits 1.
+  Tailscale must stay OFF on this template: with it on, Unraid splits PostArgs at the first ';'
+  and the check is cut short (System Admin review, 12-03).
 
   UPSTREAM REFERENCE (names verified at tag v0.13.4):
       backend/open_webui/env.py                      WEBUI_AUTH, WEBUI_SECRET_KEY,
@@ -119,6 +121,6 @@
   <Config Name="ANONYMIZED_TELEMETRY" Target="ANONYMIZED_TELEMETRY" Default="false" Mode="" Description="Anonymized usage telemetry of the bundled vector-store library. Leave false." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
   <Config Name="KB_PEER_CHECK" Target="KB_PEER_CHECK" Default="off" Mode="" Description="Start-up peer check (task 515; a kb-service release after 0.148.0). on: start only when this host's kb_db_role fact (the Peer check facts path) says primary, was written since the host booted and is at most KB_PEER_MAX_AGE seconds old; otherwise one line starting REFUSED in the log and exit 1, and Docker retries. off: no check, nothing read. Turn on only once the host's kb_role_publish writes kb_db_role and kb-postgres's own peer check is on." Type="Variable" Display="always" Required="false" Mask="false">off</Config>
   <Config Name="KB_PEER_MAX_AGE" Target="KB_PEER_MAX_AGE" Default="900" Mode="" Description="Seconds the kb_db_role fact may be old with the check on. Blank means 900: three of the host publisher's 5-minute runs, so one late run never refuses a start." Type="Variable" Display="advanced" Required="false" Mask="false">900</Config>
-  <Config Name="Peer check facts" Target="/facts" Default="" Mode="ro" Description="This host's own facts folder, read-only: the folder holding kb_db_role, not the file (it is replaced by a rename). Read only with KB_PEER_CHECK=on; missing then = the container refuses to start. Set per host." Type="Path" Display="advanced" Required="false" Mask="false"/>
-  <Config Name="Peer check wrapper" Target="/kb-peer" Default="" Mode="ro" Description="Folder holding only webui_peer_check.sh (kb-service repo, scripts/), read-only; never the folder with kb-postgres's peer password file. Run from PostArgs only with KB_PEER_CHECK=on; missing then = refuse." Type="Path" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Peer check facts" Target="/facts" Default="" Mode="ro" Description="This host's own facts folder, read-only: the folder holding kb_db_role, not the file (it is replaced by a rename). Read only with KB_PEER_CHECK=on; missing then = the container refuses to start. Set per host; never give this path a Default (a default would silently mount another host's or a generic folder, and Unraid creates a missing host folder)." Type="Path" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Peer check wrapper" Target="/kb-peer" Default="" Mode="ro" Description="Folder holding only webui_peer_check.sh (kb-service repo, scripts/), read-only; never the folder with kb-postgres's peer password file. On the host: kb-webui's own appdata, subfolder peer/ (root:root, file 644, placed by the kb deploy step). Run from PostArgs only with KB_PEER_CHECK=on; missing then = refuse. Never give this path a Default." Type="Path" Display="advanced" Required="false" Mask="false"/>
 </Container>
