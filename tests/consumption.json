@@ -209,7 +209,9 @@
       "/backups": "reads /backups via app/settings.py:19 BACKUP_ROOT = \"/backups\", the read-only mount the backup folders are listed under (app/backups.py)",
       "/run/secrets/healthchecks-ro-key": "reads /run/secrets/healthchecks-ro-key as the default KW_OPS_HEALTHCHECKS_KEY_FILE (app/settings.py:119 names the path; the file is read at each refresh per docs/collector.md)"
     },
-    "declared_for": {}
+    "declared_for": {
+      "/run/secrets/kw-ops": "a later release than the pinned one: kw-ops app/watch.py SECRETS at origin/dev a10fed3 reads the alert-url and deadman-url files there (docs/alerting.md)"
+    }
   },
   "kw-ops-proxy": {
     "no_local_consumer": false,
