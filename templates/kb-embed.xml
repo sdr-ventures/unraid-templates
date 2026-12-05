@@ -2,7 +2,7 @@
 <!--
   kb-embed - Ollama (github.com/ollama/ollama), the embedding model server for the knowledge
   stack. It runs one embedding model, qwen3-embedding:0.6b, and answers only the model router
-  (kb-litellm) on the kb network. Stock image, pinned by digest; nothing here is specific to any
+  (kb-litellm) on the kb network. Stock image, pinned by version; nothing here is specific to any
   host or operator.
 
   START ORDER FOR THE WHOLE SET:
@@ -19,11 +19,12 @@
   empty), so the host sets them on the container: cpus=8, memory=3g, memory-swap=3g. See the
   Overview.
 
-  IMAGE PIN. Pinned by digest, so an Update is a deliberate change of the digest.
+  IMAGE PIN. Pinned by version tag (0.40.21 since 2026-12-05; a digest before), so an Update is a
+  deliberate change of the tag and a rollback is the previous version number.
 -->
 <Container version="2">
   <Name>kb-embed</Name>
-  <Repository>ollama/ollama@sha256:b2f0122c476bc9fe7ce679d8bb4bd555351e25e2554eefb156f61cb0a89cf429</Repository>
+  <Repository>ollama/ollama:0.40.21</Repository>
   <Registry>https://hub.docker.com/r/ollama/ollama</Registry>
   <Network>bridge</Network>
   <Shell>sh</Shell>
