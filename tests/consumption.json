@@ -162,7 +162,8 @@
       "ALPACA_PAPER_SECRET_KEY_3": "reads ALPACA_PAPER_SECRET_KEY_3 via env() (os.getenv) over key_env_names(3) in gambit/paper/alpaca_paper.py:62-65 (AlpacaPaper.from_env); also checked by gambit/ui/app.py /paper to show whether the slot is configured; sent only as request headers to the paper trading host, never logged"
     },
     "paths": {
-      "/data": "reads /data via Dockerfile:36 (--db /data/gambit.db) and Dockerfile:14 (GAMBIT_TAPE_CACHE_DIR=/data/tape-cache)"
+      "/data": "reads /data via Dockerfile:36 (--db /data/gambit.db) and Dockerfile:14 (GAMBIT_TAPE_CACHE_DIR=/data/tape-cache)",
+      "/backups": "reads /backups via BACKUP_DIR = Path(\"/backups\") in gambit/backup.py:29 (gambit 0.1.46+); the loop copies the ledger there after each trading day and the migration hook before an upgrade; a missing mount is reported once and skipped"
     }
   },
   "gambit-loop": {
@@ -179,7 +180,8 @@
       "ALPACA_PAPER_SECRET_KEY_3": "reads ALPACA_PAPER_SECRET_KEY_3 via env() (os.getenv) over key_env_names(3) in gambit/paper/alpaca_paper.py:62-65 (AlpacaPaper.from_env); also checked by gambit/ui/app.py /paper to show whether the slot is configured; sent only as request headers to the paper trading host, never logged"
     },
     "paths": {
-      "/data": "reads /data via the --db /data/gambit.db argument in the template's PostArgs (templates/gambit-loop.xml), which scripts/run_paper_loop.py:67 parses"
+      "/data": "reads /data via the --db /data/gambit.db argument in the template's PostArgs (templates/gambit-loop.xml), which scripts/run_paper_loop.py:67 parses",
+      "/backups": "reads /backups via BACKUP_DIR = Path(\"/backups\") in gambit/backup.py:29 (gambit 0.1.46+); the loop copies the ledger there after each trading day and the migration hook before an upgrade; a missing mount is reported once and skipped"
     }
   },
   "kb-postgres": {
