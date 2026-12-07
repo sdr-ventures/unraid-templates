@@ -29,7 +29,7 @@
 -->
 <Container version="2">
   <Name>kb-learn</Name>
-  <Repository>ghcr.io/sdr-ventures/kb-service:v0.178.4</Repository>
+  <Repository>ghcr.io/sdr-ventures/kb-service:v0.179.0</Repository>
   <Registry>https://github.com/sdr-ventures/kb-service/pkgs/container/kb-service</Registry>
   <Network>bridge</Network>
   <Shell>bash</Shell>
@@ -60,4 +60,5 @@
   <Config Name="KB_LEARN_MAINT_FILE" Target="KB_LEARN_MAINT_FILE" Default="/facts/maintenance.until" Mode="" Description="The host's maintenance flag inside the container (a UTC end time); the pass does not run before it. Leave the default: it is under the Facts mount." Type="Variable" Display="advanced" Required="false" Mask="false">/facts/maintenance.until</Config>
   <Config Name="KB_LEARN_SERVICE_URL" Target="KB_LEARN_SERVICE_URL" Default="http://kb-service:8000" Mode="" Description="kb-service on this host; the pass runs only while its /health answers. Leave the default." Type="Variable" Display="advanced" Required="false" Mask="false">http://kb-service:8000</Config>
   <Config Name="KB_LEARN_STOP_FILE" Target="KB_LEARN_STOP_FILE" Default="/tmp/kb-learn.stop" Mode="" Description="A hand stop: while this file exists inside the container the pass starts nothing new (docker exec kb-learn touch it). Blank means /tmp/kb-learn.stop." Type="Variable" Display="advanced" Required="false" Mask="false">/tmp/kb-learn.stop</Config>
+  <Config Name="KB_LEARN_BATCH_MODEL" Target="KB_LEARN_BATCH_MODEL" Default="claude-haiku-5-5" Mode="" Description="The Anthropic model id the nightly pass sends its calls with through Anthropic's batches at half price, answers within about an hour (kb task 558; Shared kb doc KB_Batch_API_Design). Blank runs the pass with real-time calls through KB_LEARN_MODEL." Type="Variable" Display="advanced" Required="false" Mask="false">claude-haiku-5-5</Config>
 </Container>
