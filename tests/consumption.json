@@ -205,7 +205,8 @@
       "KW_OPS_HEALTHCHECKS_URL": "reads KW_OPS_HEALTHCHECKS_URL in https://github.com/sdr-ventures/kw-ops at origin/dev 637278b: app/settings.py:107 env.get(\"KW_OPS_HEALTHCHECKS_URL\"); blank means checks are not-configured",
       "KW_OPS_HEALTHCHECKS_KEY_FILE": "reads KW_OPS_HEALTHCHECKS_KEY_FILE in https://github.com/sdr-ventures/kw-ops at origin/dev 637278b: app/settings.py:119 env.get(\"KW_OPS_HEALTHCHECKS_KEY_FILE\"), the path the key is read from at each refresh (docs/collector.md)",
       "KW_OPS_BACKUP_FOLDERS": "reads KW_OPS_BACKUP_FOLDERS in https://github.com/sdr-ventures/kw-ops at origin/dev 637278b: app/settings.py:126 env.get(\"KW_OPS_BACKUP_FOLDERS\"), split on commas into the folder names under /backups",
-      "HTTPS_PROXY": "reads HTTPS_PROXY in https://github.com/sdr-ventures/kw-ops at origin/dev 637278b: app/settings.py:114 env.get(\"HTTPS_PROXY\") or https_proxy, used only for the Healthchecks https tunnel (docs/collector.md Proxy variables)"
+      "HTTPS_PROXY": "reads HTTPS_PROXY in https://github.com/sdr-ventures/kw-ops at origin/dev 637278b: app/settings.py:114 env.get(\"HTTPS_PROXY\") or https_proxy, used only for the Healthchecks https tunnel (docs/collector.md Proxy variables)",
+      "KW_OPS_GAMBIT_URL": "reads KW_OPS_GAMBIT_URL in https://github.com/sdr-ventures/kw-ops at origin/dev 401d20a: app/settings.py:121 (env.get(\"KW_OPS_GAMBIT_URL\") or \"\").strip(); blank leaves the late-run probe off"
     },
     "paths": {
       "/backups": "reads /backups via app/settings.py:19 BACKUP_ROOT = \"/backups\", the read-only mount the backup folders are listed under (app/backups.py)",
