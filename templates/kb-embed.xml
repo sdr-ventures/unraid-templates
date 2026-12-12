@@ -19,7 +19,7 @@
   empty), so the host sets them on the container: cpus=8, memory=3g, memory-swap=3g. See the
   Overview.
 
-  IMAGE PIN. Pinned by version tag (0.40.21 since 2026-12-05; a digest before), so an Update is a
+  IMAGE PIN. Pinned by version tag (0.40.22 since 2026-12-12; 0.40.21 from 2026-12-05; a digest before), so an Update is a
   deliberate change of the tag and a rollback is the previous version number.
 -->
 <Container version="2">
