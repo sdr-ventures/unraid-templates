@@ -24,7 +24,7 @@
 -->
 <Container version="2">
   <Name>kb-embed</Name>
-  <Repository>ollama/ollama:0.40.21</Repository>
+  <Repository>ollama/ollama:0.40.22</Repository>
   <Registry>https://hub.docker.com/r/ollama/ollama</Registry>
   <Network>bridge</Network>
   <Shell>sh</Shell>
