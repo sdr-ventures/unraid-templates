@@ -33,7 +33,7 @@
 -->
 <Container version="2">
   <Name>kb-postgres</Name>
-  <Repository>pgvector/pgvector:0.8.7-pg17</Repository>
+  <Repository>pgvector/pgvector:1.0.0-pg17-bookworm</Repository>
   <Registry>https://hub.docker.com/r/pgvector/pgvector</Registry>
   <Network>bridge</Network>
   <Shell>bash</Shell>
