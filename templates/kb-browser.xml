@@ -2,17 +2,26 @@
 <!--
   kb-browser - the knowledge stack's headless-browser collector: Chromium (Microsoft's stock
   Playwright image) that opens a fund sponsor's script-rendered notice list and saves the notice
-  PDFs into the knowledge base's drop folder, where kb-service picks them up. It is idle until
-  run. Nothing here is specific to any host or operator.
+  PDFs into the knowledge base's drop folder, where kb-service picks them up. It runs the kb
+  scheduler's browser events. Nothing here is specific to any host or operator.
 
   WHAT IT DOES AND DOES NOT DO. It checks robots.txt first, waits at least 5 seconds between
   requests, and stops completely at the first bot challenge, 403, 429 or 5xx. It never tries to
   pass a bot check.
 
-  HOW IT RUNS. The container only sleeps (Post Arguments "sleep infinity"). A collection is
-  started from outside with: docker exec <container> python /app/collect.py <sponsor>
-  The script is NOT in the image: the Collector path below mounts the folder that holds
-  collect.py read-only at /app.
+  HOW IT RUNS. kb-browser is kb's browser runner. Post Arguments start python /app/runner.py,
+  kb-service's script runner, which claims from kb-service (KB_URL, with a runner persona's
+  KB_TOKEN) only the scheduler runs whose runtime is "browser" (KB_RUNNER_RUNTIMES=browser) and
+  runs each with python3 in a scratch folder, its page loads going through the kb-egress proxy
+  (KB_EGRESS_PROXY). runner.py is NOT in the image: copy kb_service/runner.py from
+  github.com/sdr-ventures/kb-service at the deployed kb-service release into the Collector folder,
+  beside collect.py; the Collector path below mounts that folder read-only at /app. runner.py
+  imports httpx, which the Playwright image does not ship: install it into the site folder under
+  the Collector folder (the Python path variable below, /app/site). A browser run sees only the
+  runner's clean environment (PATH, LANG, TZ, HOME, KB_EGRESS_PROXY, PLAYWRIGHT_BROWSERS_PATH), not
+  the Python path, so a browser script imports only the standard library and Playwright. A
+  one-off collection can still be started by hand with:
+  docker exec <container> python /app/collect.py <sponsor>
 
   HARDENING. Extra Parameters ships empty (repo rule). After import, add these docker run
   options (each begins with two dashes, the two -e entries are environment variables):
@@ -21,14 +30,17 @@
   It gives: a non-root user, a read-only root with RAM scratch for /tmp, the shared memory
   Chromium needs, all capabilities dropped, no new privileges, CPU and memory caps. No Docker
   socket, not privileged. The Python path variable below names the folder under /app that
-  holds the Python packages the collector imports.
+  holds the Python packages runner.py imports (httpx).
 
-  NETWORK. Put it on the same user-defined network as kb-service (the operator creates it once
-  and sets the Network field; every template here keeps Network bridge). No port is published
-  and there is no Port config. It needs outbound internet to the sponsor's site.
+  NETWORK. Put it on the same user-defined network as kb-service and kb-egress (the operator
+  creates it once and sets the Network field; every template here keeps Network bridge), so
+  KB_URL and KB_EGRESS_PROXY can name both by container name. No port is published and there is
+  no Port config. Its page loads leave through kb-egress; with KB_EGRESS_PROXY blank they go
+  direct, which needs outbound internet to the sponsor's site.
 
-  START ORDER. After kb-service (the last group of the kb stack); it needs nothing from the
-  stack to start, only the drop folder to exist.
+  START ORDER. After kb-service and kb-egress (the last group of the kb stack). It needs
+  kb-service to claim runs (it waits and asks again while kb-service is down), kb-egress for its
+  page loads, and the drop folder to exist.
 
   THE IMAGE TAG IS A FULL RELEASE (vX.Y.Z-noble), so the browser and the Python Playwright
   package inside move only when this tag is deliberately changed.
@@ -43,16 +55,20 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/microsoft/playwright-python/issues</Support>
   <Project>https://github.com/microsoft/playwright-python</Project>
-  <Overview>Headless Chromium collector for the knowledge base: opens a sponsor's script-rendered notice list and saves the notice PDFs into the drop folder. robots.txt first, at least 5 s between requests, full stop at the first challenge, 403, 429 or 5xx; it never tries to pass a bot check. Idle until run: docker exec the container with python /app/collect.py and the sponsor name. Needs the Collector folder (holds collect.py) and the Inbox folder. FLAGS THE CONTAINER NEEDS: Extra Parameters ships empty (repo rule), so add after import: --user 99:100 (writes the Inbox as the share owner) --read-only --tmpfs /tmp:size=256m -e HOME=/tmp (a read-only root leaves Chromium no other writable profile folder) --shm-size=512m (Chromium crashes on the default 64 MB shared memory) --cap-drop=ALL --security-opt no-new-privileges --cpus=1 --memory=1g --restart=unless-stopped. Network: set it to the same user-defined network as kb-service. No Docker socket, not privileged.</Overview>
-  <Description>Idle headless-browser collector for the knowledge base's fund notices; run on demand with docker exec.</Description>
+  <Overview>Headless Chromium collector for the knowledge base: opens a sponsor's script-rendered notice list and saves the notice PDFs into the drop folder. robots.txt first, at least 5 s between requests, full stop at the first challenge, 403, 429 or 5xx; it never tries to pass a bot check. Runs the kb scheduler's browser events: python /app/runner.py claims only runs whose runtime is browser from kb-service (KB_URL, KB_TOKEN) and runs them with python3, page loads through the kb-egress proxy (KB_EGRESS_PROXY). Needs the Collector folder (holds runner.py, copied from kb-service at the deployed release, collect.py, and httpx under site) and the Inbox folder. A one-off run: docker exec the container with python /app/collect.py and the sponsor name. FLAGS THE CONTAINER NEEDS: Extra Parameters ships empty (repo rule), so add after import: --user 99:100 (writes the Inbox as the share owner) --read-only --tmpfs /tmp:size=256m -e HOME=/tmp (a read-only root leaves Chromium no other writable profile folder) --shm-size=512m (Chromium crashes on the default 64 MB shared memory) --cap-drop=ALL --security-opt no-new-privileges --cpus=1 --memory=1g --restart=unless-stopped. Network: set it to the same user-defined network as kb-service and kb-egress; start it after both. No Docker socket, not privileged.</Overview>
+  <Description>The kb scheduler's browser runner: headless Chromium for the knowledge base's fund notices, page loads through kb-egress.</Description>
   <Category>Tools:</Category>
   <WebUI/>
   <TemplateURL>https://raw.githubusercontent.com/sdr-ventures/unraid-templates/main/templates/kb-browser.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/sdr-ventures/unraid-templates/main/icons/kb-browser.png</Icon>
-  <PostArgs>sleep infinity</PostArgs>
+  <PostArgs>python /app/runner.py</PostArgs>
   <ExtraParams/>
   <DateInstalled/>
-  <Config Name="Collector" Target="/app" Default="" Mode="ro" Description="REQUIRED. Folder on the host that holds collect.py, mounted read-only." Type="Path" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Collector" Target="/app" Default="" Mode="ro" Description="REQUIRED. Folder on the host that holds runner.py (copied from kb-service at the deployed release), collect.py and the site folder of Python packages, mounted read-only." Type="Path" Display="always" Required="true" Mask="false"></Config>
   <Config Name="Inbox" Target="/inbox" Default="" Mode="rw" Description="REQUIRED. The knowledge base's fund drop folder, the same folder kb-service reads (its KB_FUND_INBOX path, for example a fund_inbox folder under its assets)." Type="Path" Display="always" Required="true" Mask="false"></Config>
-  <Config Name="Python path" Target="PYTHONPATH" Default="/app/site" Mode="" Description="Folder inside the container, under the Collector mount, that holds the Python packages collect.py imports." Type="Variable" Display="advanced" Required="false" Mask="false">/app/site</Config>
+  <Config Name="Python path" Target="PYTHONPATH" Default="/app/site" Mode="" Description="Folder inside the container, under the Collector mount, that holds the Python packages runner.py imports (httpx, which the Playwright image does not ship). Browser runs do not see it." Type="Variable" Display="advanced" Required="false" Mask="false">/app/site</Config>
+  <Config Name="KB_URL" Target="KB_URL" Default="" Mode="" Description="REQUIRED. kb-service's base URL on the shared network, e.g. http://kb-service:8000." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="KB_TOKEN" Target="KB_TOKEN" Default="" Mode="" Description="REQUIRED. This runner's kb persona token; kb-service must list the persona in KB_PERSONA_TOKENS and KB_RUNNER_PERSONAS (default kb-runner)." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="KB_RUNNER_RUNTIMES" Target="KB_RUNNER_RUNTIMES" Default="browser" Mode="" Description="The scheduler runtimes this runner claims. Leave browser: kb-runner takes python3 and bash." Type="Variable" Display="advanced" Required="false" Mask="false">browser</Config>
+  <Config Name="KB_EGRESS_PROXY" Target="KB_EGRESS_PROXY" Default="http://kb-egress:8888" Mode="" Description="Optional. The HTTP proxy browser runs load pages through: kb-egress's gluetun proxy on port 8888. Blank means direct, with no VPN." Type="Variable" Display="always" Required="false" Mask="false">http://kb-egress:8888</Config>
 </Container>
