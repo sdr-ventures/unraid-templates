@@ -23,7 +23,23 @@
   the NET_ADMIN capability to create the tunnel and set the firewall and routes, and nothing less
   works. The TUN device is the "TUN device" field below (the same as the docker run option
   device /dev/net/tun), listed in DEVICE_BY_DESIGN in tests/test_template_invariants.py with
-  that reason. Not privileged, no Docker socket, no host path.
+  that reason. Not privileged, no Docker socket. One host path: the server data folder below.
+
+  SERVER LIST. gluetun picks a server IP from the PIA list built into its image, and PIA moves
+  its servers: the list in v3.41.3 is stale, so every server it picks times out and the tunnel
+  never comes up. Two settings fix that. UPDATER_PERIOD 24h turns on gluetun's server-list
+  updater (default 0, off), which fetches PIA's current servers from PIA's server-list API
+  (UPDATER_VPN_SERVICE_PROVIDERS defaults to VPN_SERVICE_PROVIDER, so it is not declared). The
+  "Server data" path keeps /gluetun, where gluetun writes servers.json; at start gluetun uses
+  that file instead of its built-in list whenever the file is newer, so the fresh list survives
+  a recreate and an image update. The updater's first run is one period after start, and with
+  the firewall up it can only reach PIA's API through the tunnel, so it keeps a working list
+  fresh but cannot rescue a list that is already stale. THE FIRST TIME (and whenever the tunnel
+  stops connecting because the list went stale), seed the file once from the host with gluetun's
+  own update command, which runs before gluetun sets up its firewall. The command is in the
+  Overview (it needs docker run options with two dashes); it runs a throwaway gluetun container
+  with the same folder mounted at /gluetun and the arguments: update, then enduser and
+  providers "private internet access", each flag with one dash. Then start kb-egress.
 
   HARDENING. Extra Parameters ships empty (repo rule). After import, add this docker run option
   (it begins with two dashes; an XML comment cannot spell them, the Overview does):
@@ -51,7 +67,7 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/qdm12/gluetun/issues</Support>
   <Project>https://github.com/qdm12/gluetun</Project>
-  <Overview>VPN egress for the knowledge base: gluetun connected to Private Internet Access over OpenVPN, serving an HTTP proxy on port 8888 whose traffic leaves only through the VPN. kb-browser reaches it as http://kb-egress:8888 (its KB_EGRESS_PROXY variable). Kill switch: gluetun's firewall is on by default, so nothing leaves while the tunnel is down. Fill in the PIA user name and password on import. FLAGS THE CONTAINER NEEDS: Extra Parameters ships empty (repo rule), so add after import: --cap-add=NET_ADMIN (OpenVPN sets up the tunnel, routes and firewall). The TUN device field passes /dev/net/tun; do not add it again in Extra Parameters. Network: set it to the same user-defined network as kb-browser. No port is published. Not privileged, no Docker socket.</Overview>
+  <Overview>VPN egress for the knowledge base: gluetun connected to Private Internet Access over OpenVPN, serving an HTTP proxy on port 8888 whose traffic leaves only through the VPN. kb-browser reaches it as http://kb-egress:8888 (its KB_EGRESS_PROXY variable). Kill switch: gluetun's firewall is on by default, so nothing leaves while the tunnel is down. Fill in the PIA user name and password on import. FLAGS THE CONTAINER NEEDS: Extra Parameters ships empty (repo rule), so add after import: --cap-add=NET_ADMIN (OpenVPN sets up the tunnel, routes and firewall). The TUN device field passes /dev/net/tun; do not add it again in Extra Parameters. Network: set it to the same user-defined network as kb-browser. No port is published. Not privileged, no Docker socket. SERVER LIST: the PIA server list built into the image is stale, so seed a fresh one into the Server data folder ONCE before the first start (and again if the tunnel ever stops connecting): docker run --rm -v /mnt/&lt;pool&gt;/appdata/kb-egress:/gluetun qmcgaw/gluetun:v3.41.3 update -enduser -providers "private internet access" (use the same folder as Server data). gluetun then uses that file over its built-in list, and UPDATER_PERIOD (24h) keeps it fresh through the tunnel.</Overview>
   <Description>VPN egress HTTP proxy for kb-browser (gluetun, PIA over OpenVPN, kill switch on); no published port.</Description>
   <Category>Network:VPN</Category>
   <WebUI/>
@@ -68,4 +84,6 @@
   <Config Name="Server regions" Target="SERVER_REGIONS" Default="" Mode="" Description="Optional. Comma-separated PIA region names to pick a server from; blank lets gluetun choose any." Type="Variable" Display="always" Required="false" Mask="false"></Config>
   <Config Name="HTTP proxy" Target="HTTPPROXY" Default="on" Mode="" Description="Turns gluetun's HTTP proxy on; it is what kb-browser uses. Leave as shipped." Type="Variable" Display="advanced" Required="false" Mask="false">on</Config>
   <Config Name="HTTP proxy listening address" Target="HTTPPROXY_LISTENING_ADDRESS" Default=":8888" Mode="" Description="Port 8888 inside the container. No port is published, so only containers on the same user-defined network reach it. Leave as shipped: kb-browser's KB_EGRESS_PROXY names this port." Type="Variable" Display="advanced" Required="false" Mask="false">:8888</Config>
+  <Config Name="Server list update period" Target="UPDATER_PERIOD" Default="24h" Mode="" Description="How often gluetun refreshes PIA's server list into /gluetun/servers.json (0 turns it off). Its first run is one period after start and goes through the tunnel; seed the list once with the update command in the Overview. Leave as shipped." Type="Variable" Display="advanced" Required="false" Mask="false">24h</Config>
+  <Config Name="Server data" Target="/gluetun" Default="" Mode="rw" Description="REQUIRED. gluetun's data folder: servers.json, the fresh PIA server list. Losing it costs a re-seed (the update command in the Overview), not data. Set an absolute path on a POOL, e.g. /mnt/&lt;pool&gt;/appdata/kb-egress." Type="Path" Display="always" Required="true" Mask="false"></Config>
 </Container>

@@ -559,9 +559,12 @@
       "OPENVPN_PASSWORD": "reads OPENVPN_PASSWORD in https://github.com/qdm12/gluetun at v3.41.3: internal/configuration/settings/openvpn.go:385 r.Get(\"OPENVPN_PASSWORD\") into the OpenVPN password setting",
       "SERVER_REGIONS": "reads SERVER_REGIONS in https://github.com/qdm12/gluetun at v3.41.3: internal/configuration/settings/serverselection.go:457 r.CSV(\"SERVER_REGIONS\") into the server selection regions",
       "HTTPPROXY": "reads HTTPPROXY in https://github.com/qdm12/gluetun at v3.41.3: internal/configuration/settings/httpproxy.go:133 r.BoolPtr(\"HTTPPROXY\"); default off at httpproxy.go:88, so the template sets on",
-      "HTTPPROXY_LISTENING_ADDRESS": "reads HTTPPROXY_LISTENING_ADDRESS in https://github.com/qdm12/gluetun at v3.41.3: internal/configuration/settings/httpproxy.go:161-162 (const currentKey = \"HTTPPROXY_LISTENING_ADDRESS\"; r.String(currentKey)); default :8888 at httpproxy.go:87"
+      "HTTPPROXY_LISTENING_ADDRESS": "reads HTTPPROXY_LISTENING_ADDRESS in https://github.com/qdm12/gluetun at v3.41.3: internal/configuration/settings/httpproxy.go:161-162 (const currentKey = \"HTTPPROXY_LISTENING_ADDRESS\"; r.String(currentKey)); default :8888 at httpproxy.go:87",
+      "UPDATER_PERIOD": "reads UPDATER_PERIOD in https://github.com/qdm12/gluetun at v3.41.3: internal/configuration/settings/updater.go:132 r.DurationPtr(\"UPDATER_PERIOD\"); default 0 (off) at updater.go:94; providers default to VPN_SERVICE_PROVIDER at updater.go:102; internal/updater/loop/loop.go:157 and :169 start the update every period"
     },
-    "paths": {},
+    "paths": {
+      "/gluetun": "reads /gluetun in https://github.com/qdm12/gluetun at v3.41.3: internal/configuration/settings/storage.go:39 default STORAGE_FILEPATH /gluetun/servers.json; internal/storage/merge.go:38 uses the persisted servers when newer than the built-in list; internal/cli/update.go:45 the update -enduser command writes /gluetun/servers.json (constants/paths.go:5)"
+    },
     "declared_for": {}
   }
 }
