@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<!--
+  kb-egress - the knowledge stack's VPN egress: gluetun (stock qmcgaw/gluetun image) connected to
+  Private Internet Access over OpenVPN, serving an HTTP proxy whose traffic leaves only through
+  the VPN tunnel. kb-browser sends its page loads through it. Nothing here is specific to any
+  host or operator.
+
+  HOW KB-BROWSER USES IT. kb-browser sets its proxy to http://kb-egress:8888 through its
+  KB_EGRESS_PROXY variable, which collect.py reads (that change is in the kb-browser template,
+  not here). 8888 is gluetun's default HTTP proxy port (HTTPPROXY_LISTENING_ADDRESS ":8888").
+
+  KILL SWITCH. gluetun's firewall is on by default (FIREWALL_ENABLED_DISABLING_IT_SHOOTS_YOU_IN_YOUR_FOOT
+  defaults to on; this template does not declare it, so it cannot be turned off from the Edit
+  page). With the tunnel down, nothing the proxy carries leaves the container. Inbound traffic
+  is accepted only from the container's own local networks, so the proxy answers containers on
+  the kb network and nothing arriving through the tunnel. gluetun's control server (port 8000)
+  grants no route by default (its default auth role is empty).
+
+  CREDENTIALS. OPENVPN_USER and OPENVPN_PASSWORD are the PIA account's user name and password.
+  Both ship blank and masked; fill them in on import.
+
+  PRIVILEGE, AND WHY IT IS MORE THAN THE REST OF THE KB STACK. OpenVPN needs the TUN device and
+  the NET_ADMIN capability to create the tunnel and set the firewall and routes, and nothing less
+  works. The TUN device is the "TUN device" field below (the same as the docker run option
+  device /dev/net/tun), listed in DEVICE_BY_DESIGN in tests/test_template_invariants.py with
+  that reason. Not privileged, no Docker socket, no host path.
+
+  HARDENING. Extra Parameters ships empty (repo rule). After import, add this docker run option
+  (it begins with two dashes; an XML comment cannot spell them, the Overview does):
+      cap-add=NET_ADMIN
+  Do not also add the device option there: the TUN device field already passes it. Together the
+  two docker run options are cap-add=NET_ADMIN and device /dev/net/tun, each with two dashes.
+
+  NETWORK. Put it on the same user-defined kb network as kb-browser (the operator creates it
+  once and sets the Network field; every template here keeps Network bridge). On that network it
+  is reachable by its container name, kb-egress. NO PORT IS PUBLISHED, and there is no Port
+  config at all: blanking a Port Config's host value still republishes its Default.
+
+  START ORDER. Before kb-browser (last group of the kb stack); it needs nothing from the stack.
+
+  THE IMAGE TAG IS A FULL RELEASE (vX.Y.Z), so gluetun and its OpenVPN move only when this tag
+  is deliberately changed.
+-->
+<Container version="2">
+  <Name>kb-egress</Name>
+  <Repository>qmcgaw/gluetun:v3.41.3</Repository>
+  <Registry>https://hub.docker.com/r/qmcgaw/gluetun</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/qdm12/gluetun/issues</Support>
+  <Project>https://github.com/qdm12/gluetun</Project>
+  <Overview>VPN egress for the knowledge base: gluetun connected to Private Internet Access over OpenVPN, serving an HTTP proxy on port 8888 whose traffic leaves only through the VPN. kb-browser reaches it as http://kb-egress:8888 (its KB_EGRESS_PROXY variable). Kill switch: gluetun's firewall is on by default, so nothing leaves while the tunnel is down. Fill in the PIA user name and password on import. FLAGS THE CONTAINER NEEDS: Extra Parameters ships empty (repo rule), so add after import: --cap-add=NET_ADMIN (OpenVPN sets up the tunnel, routes and firewall). The TUN device field passes /dev/net/tun; do not add it again in Extra Parameters. Network: set it to the same user-defined network as kb-browser. No port is published. Not privileged, no Docker socket.</Overview>
+  <Description>VPN egress HTTP proxy for kb-browser (gluetun, PIA over OpenVPN, kill switch on); no published port.</Description>
+  <Category>Network:VPN</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/sdr-ventures/unraid-templates/main/templates/kb-egress.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/sdr-ventures/unraid-templates/main/icons/kb-egress.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <DateInstalled/>
+  <Config Name="TUN device" Target="/dev/net/tun" Default="/dev/net/tun" Mode="" Description="REQUIRED. The kernel TUN device OpenVPN builds the tunnel on, the same as docker run --device /dev/net/tun. Leave as shipped." Type="Device" Display="always" Required="true" Mask="false">/dev/net/tun</Config>
+  <Config Name="VPN provider" Target="VPN_SERVICE_PROVIDER" Default="private internet access" Mode="" Description="gluetun's name for Private Internet Access. Leave as shipped." Type="Variable" Display="advanced" Required="false" Mask="false">private internet access</Config>
+  <Config Name="VPN type" Target="VPN_TYPE" Default="openvpn" Mode="" Description="OpenVPN, the protocol gluetun supports for this provider. Leave as shipped." Type="Variable" Display="advanced" Required="false" Mask="false">openvpn</Config>
+  <Config Name="PIA user name" Target="OPENVPN_USER" Default="" Mode="" Description="REQUIRED. The VPN account's user name." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="PIA password" Target="OPENVPN_PASSWORD" Default="" Mode="" Description="REQUIRED. The VPN account's password." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Server regions" Target="SERVER_REGIONS" Default="" Mode="" Description="Optional. Comma-separated PIA region names to pick a server from; blank lets gluetun choose any." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="HTTP proxy" Target="HTTPPROXY" Default="on" Mode="" Description="Turns gluetun's HTTP proxy on; it is what kb-browser uses. Leave as shipped." Type="Variable" Display="advanced" Required="false" Mask="false">on</Config>
+  <Config Name="HTTP proxy listening address" Target="HTTPPROXY_LISTENING_ADDRESS" Default=":8888" Mode="" Description="Port 8888 inside the container. No port is published, so only containers on the same user-defined network reach it. Leave as shipped: kb-browser's KB_EGRESS_PROXY names this port." Type="Variable" Display="advanced" Required="false" Mask="false">:8888</Config>
+</Container>

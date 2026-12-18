@@ -246,8 +246,9 @@ def _citation_problems(var, citation):
     problems = []
     if not re.match(rf"reads {re.escape(var)}\b", citation):
         problems.append(f"does not start `reads {var}`")
-    # A file named settings.py is a path, not a settings class.
-    settings = re.search(r"pydantic|BaseSettings|\bsettings\b(?!\.py)", citation, re.IGNORECASE)
+    # A file named settings.py, or a directory named settings/ (gluetun's Go package), is a path,
+    # not a settings class.
+    settings = re.search(r"pydantic|BaseSettings|\bsettings\b(?!\.py|/)", citation, re.IGNORECASE)
     fields = re.findall(r"\bfield `?(\w+)", citation) if settings else []
     if settings and not fields:
         problems.append("names pydantic or a settings class but no `field <name>`")
@@ -311,6 +312,8 @@ def test_every_citation_names_the_env_var_the_code_reads(name):
     ("WEB_CONCURRENCY", "reads WEB_CONCURRENCY via the shell: ${WEB_CONCURRENCY:-2}", False),
     ("KEYSTONE_API_URL", "reads KEYSTONE_API_URL via process.env.KEYSTONE_URL in lib/keystone.ts", True),
     ("KEYSTONE_API_URL", "reads KEYSTONE_API_URL via process.env.KEYSTONE_API_URL in lib/keystone.ts", False),
+    # A Go package directory named settings/ is a path, not a settings class.
+    ("VPN_TYPE", 'reads VPN_TYPE in gluetun at v3.41.3: internal/configuration/settings/vpn.go:93 r.String("VPN_TYPE")', False),
     # Prose that says "field" is not a pydantic field unless the citation is about pydantic.
     ("SCHWAB_PASS", "reads SCHWAB_PASS via _env() in reauth.py; filled into the password field of the form", False),
     # `reads <VAR>` is the citation's opening claim, spelled exactly.

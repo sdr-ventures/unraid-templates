@@ -39,6 +39,7 @@ Each PNG is a render of its `icons/src/<name>.svg`. `python scripts/render_icons
 | kw-extractor (finance platform statement reader; kb-service in extractor mode; internal network only, no port, no data volume, read-only root) | `icons/kw-extractor.png` | `templates/kw-extractor.xml` |
 | kw-fincast (finance platform planning engine; internal network only, no port, no data volume, no egress, read-only root) | `icons/kw-fincast.png` | `templates/kw-fincast.xml` |
 | kw-vault (finance platform file sandbox; internal network only, no port, no data volume, no egress, read-only root) | `icons/kw-vault.png` | `templates/kw-vault.xml` |
+| kb-egress (the kb stack's VPN egress: gluetun, PIA over OpenVPN, HTTP proxy for kb-browser at `kb-egress:8888`, kill switch on; before kb-browser, `kb` network only, no port; host ExtraParams `--cap-add=NET_ADMIN`, the TUN device is its Device field) | `icons/kb-egress.png` | `templates/kb-egress.xml` |
 | kb-webui (start 5th, after kb-service) | `icons/kb-webui.png` | `templates/kb-webui.xml` |
 | kw-ops-proxy (start 1st for kw-ops; the only Docker socket holder, private network) | `icons/kw-ops-proxy.png` | `templates/kw-ops-proxy.xml` |
 | kw-ops (start 2nd, after kw-ops-proxy; no port, kw-internal and private network) | `icons/kw-ops.png` | `templates/kw-ops.xml` |
@@ -68,7 +69,8 @@ A template that needs one of them is listed with its reason, and the list is the
 | `DEVICE_BY_DESIGN` | `(template, Target)` | `reason` |
 | `NETWORK_BY_DESIGN` | `template` | `(Network, reason)` |
 
-Every list is empty today. An entry must name a template and a Config of that template, and state
+`DEVICE_BY_DESIGN` holds one entry: kb-egress passes `/dev/net/tun`, which OpenVPN needs for its
+tunnel. The other two lists are empty. An entry must name a template and a Config of that template, and state
 a non-blank reason, or the test refuses it. A template not listed is checked as before. A
 `docker.sock` mount is refused whatever the lists say.
 

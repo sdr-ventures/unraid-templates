@@ -182,12 +182,17 @@ DOCKER_SOCKET_BY_DESIGN = frozenset({"kw-ops-proxy"})
 POSTARGS_BY_DESIGN = frozenset({"gambit-loop", "kb-redis", "kb-litellm", "kb-browser", "kw-proxy", "kb-learn"})
 
 # The privilege-posture rules are fleet policy, so a template that needs one is listed here
-# with the reason, and the entry is the review. Every list is empty today. An entry must name
+# with the reason, and the entry is the review. An entry must name
 # a real template (and, for a Path or Device, one of its Configs) and state a non-blank reason;
 # test_every_posture_exception_states_a_reason refuses one that does not.
 # A Path entry names the exact host Default the Config may ship; any other host path is refused.
 HOST_PATH_BY_DESIGN: dict[tuple[str, str], tuple[str, str]] = {}   # (template, Target) -> (Default, reason)
-DEVICE_BY_DESIGN: dict[tuple[str, str], str] = {}                  # (template, Target) -> reason
+DEVICE_BY_DESIGN: dict[tuple[str, str], str] = {                   # (template, Target) -> reason
+    ("kb-egress", "/dev/net/tun"): (
+        "OpenVPN (gluetun) builds the VPN tunnel on the kernel TUN device and cannot run without it; "
+        "only /dev/net/tun is passed, a generic device node with no host-specific value. Its other "
+        "need, --cap-add=NET_ADMIN, is documented in the template header as Extra Parameters."),
+}
 NETWORK_BY_DESIGN: dict[str, tuple[str, str]] = {}                 # template -> (Network, reason)
 
 # The attribute set every Config must carry. `sync-templates.py` keys on Type/Target/Name and
