@@ -549,5 +549,19 @@
       "/facts": "reads /facts in https://github.com/sdr-ventures/kb-service at v0.192.10: through KB_LEARN_ROLE_FILE=/facts/kb_role and KB_LEARN_MAINT_FILE=/facts/maintenance.until, which this template sets: kb_service/learn.py:262-265 reads the role file and :275 the maintenance flag"
     },
     "declared_for": {}
+  },
+  "kb-egress": {
+    "no_local_consumer": false,
+    "vars": {
+      "VPN_SERVICE_PROVIDER": "reads VPN_SERVICE_PROVIDER in https://github.com/qdm12/gluetun at v3.41.3: internal/configuration/settings/provider.go:113 r.String(\"VPN_SERVICE_PROVIDER\"); \"private internet access\" is providers.PrivateInternetAccess (internal/constants/providers/providers.go:20)",
+      "VPN_TYPE": "reads VPN_TYPE in https://github.com/qdm12/gluetun at v3.41.3: internal/configuration/settings/vpn.go:93 r.String(\"VPN_TYPE\"); default openvpn at vpn.go:68",
+      "OPENVPN_USER": "reads OPENVPN_USER in https://github.com/qdm12/gluetun at v3.41.3: internal/configuration/settings/openvpn.go:384 r.Get(\"OPENVPN_USER\") into the OpenVPN user setting",
+      "OPENVPN_PASSWORD": "reads OPENVPN_PASSWORD in https://github.com/qdm12/gluetun at v3.41.3: internal/configuration/settings/openvpn.go:385 r.Get(\"OPENVPN_PASSWORD\") into the OpenVPN password setting",
+      "SERVER_REGIONS": "reads SERVER_REGIONS in https://github.com/qdm12/gluetun at v3.41.3: internal/configuration/settings/serverselection.go:457 r.CSV(\"SERVER_REGIONS\") into the server selection regions",
+      "HTTPPROXY": "reads HTTPPROXY in https://github.com/qdm12/gluetun at v3.41.3: internal/configuration/settings/httpproxy.go:133 r.BoolPtr(\"HTTPPROXY\"); default off at httpproxy.go:88, so the template sets on",
+      "HTTPPROXY_LISTENING_ADDRESS": "reads HTTPPROXY_LISTENING_ADDRESS in https://github.com/qdm12/gluetun at v3.41.3: internal/configuration/settings/httpproxy.go:161-162 (const currentKey = \"HTTPPROXY_LISTENING_ADDRESS\"; r.String(currentKey)); default :8888 at httpproxy.go:87"
+    },
+    "paths": {},
+    "declared_for": {}
   }
 }
