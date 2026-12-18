@@ -176,8 +176,8 @@ DOCKER_SOCKET_BY_DESIGN = frozenset({"kw-ops-proxy"})
 # password comes from its REDIS_PASSWORD Variable instead of a template field; kb-litellm
 # points the proxy at its mounted config file (PostArgs replaces the image's CMD). kw-proxy's
 # PostArgs is the squid arguments behind its sync entry script; the host's --entrypoint bash
-# (ExtraParams, operator-owned) runs it, and the PostArgs holds no shell expansion. kb-browser is an
-# idle collector started on demand with docker exec, so its PostArgs is `sleep infinity` (no expansion).
+# (ExtraParams, operator-owned) runs it, and the PostArgs holds no shell expansion. kb-browser runs kb's
+# browser runner from its read-only Collector mount, so its PostArgs is `python /app/runner.py` (no expansion).
 # kb-learn runs the kb-service image's learning pass, so its PostArgs is `python -m kb_service.learn` (no expansion).
 POSTARGS_BY_DESIGN = frozenset({"gambit-loop", "kb-redis", "kb-litellm", "kb-browser", "kw-proxy", "kb-learn"})
 
