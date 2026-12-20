@@ -570,5 +570,23 @@
       "/gluetun": "reads /gluetun in https://github.com/qdm12/gluetun at v3.41.3: internal/configuration/settings/storage.go:39 default STORAGE_FILEPATH /gluetun/servers.json; internal/storage/merge.go:38 uses the persisted servers when newer than the built-in list; internal/cli/update.go:45 the update -enduser command writes /gluetun/servers.json (constants/paths.go:5)"
     },
     "declared_for": {}
+  },
+  "kb-hostexec": {
+    "no_local_consumer": false,
+    "vars": {
+      "KB_MODE": "reads KB_MODE in https://github.com/sdr-ventures/kb-service at v0.192.18: kb_service/__main__.py:23 os.environ.get(\"KB_MODE\", \"library\") and :35 == \"hostexec\" (hostexec selects the host change executor, kb_service/hostexec.py)",
+      "KB_URL": "reads KB_URL in https://github.com/sdr-ventures/kb-service at v0.192.18: kb_service/hostexec.py:393 env.get(\"KB_URL\", \"\") (kb-service it claims requests from); :396 refuses to start without it",
+      "KB_TOKEN": "reads KB_TOKEN in https://github.com/sdr-ventures/kb-service at v0.192.18: kb_service/hostexec.py:393 env.get(\"KB_TOKEN\", \"\") (sent as the bearer of every claim and result); :396 refuses to start without it",
+      "KB_EXEC_HOST": "reads KB_EXEC_HOST in https://github.com/sdr-ventures/kb-service at v0.192.18: kb_service/hostexec.py:394 env.get(\"KB_EXEC_HOST\", \"\") (the one host it serves); :396 refuses to start without it",
+      "KB_EXEC_OPS_DIR": "reads KB_EXEC_OPS_DIR in https://github.com/sdr-ventures/kb-service at v0.192.18: kb_service/hostexec.py:394 env.get(\"KB_EXEC_OPS_DIR\", \"\") (folder of action scripts on the host); :168 refuses a path that is not absolute",
+      "KB_EXEC_SSH": "reads KB_EXEC_SSH in https://github.com/sdr-ventures/kb-service at v0.192.18: kb_service/hostexec.py:394-395 env.get(\"KB_EXEC_SSH\", \"\") (the ssh wrapper each action runs through); :396 refuses to start without it",
+      "KB_EXEC_SSH_TARGETS": "reads KB_EXEC_SSH_TARGETS in https://github.com/sdr-ventures/kb-service at v0.192.18: kb_service/hostexec.py:37 CLEAN_ENV passes it to the wrapper; kb_service/exec_ssh.py:31 json.loads(env.get(\"KB_EXEC_SSH_TARGETS\")) maps the host to its ssh login",
+      "KB_EXEC_CRED_ROLE": "reads KB_EXEC_CRED_ROLE in https://github.com/sdr-ventures/kb-service at v0.192.18: kb_service/hostexec.py:407 env.get(\"KB_EXEC_CRED_ROLE\") (CRED_ROLE every credential use is logged under, passed on stdin at :174 and in the payload)",
+      "TZ": "reads TZ in https://github.com/sdr-ventures/kb-service at v0.192.18: kb_service/hostexec.py:37 CLEAN_ENV and :174 os.environ[k] for k in CLEAN_ENV pass TZ to the wrapper"
+    },
+    "paths": {
+      "/keys": "reads /keys in https://github.com/sdr-ventures/kb-service at v0.192.18: kb_service/exec_ssh.py:40 the default key /keys/id_ed25519 and :41 the default known_hosts /keys/known_hosts, passed to ssh -i and UserKnownHostsFile"
+    },
+    "declared_for": {}
   }
 }
