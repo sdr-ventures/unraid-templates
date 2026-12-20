@@ -206,11 +206,13 @@
       "KW_OPS_HEALTHCHECKS_KEY_FILE": "reads KW_OPS_HEALTHCHECKS_KEY_FILE in https://github.com/sdr-ventures/kw-ops at origin/dev 637278b: app/settings.py:119 env.get(\"KW_OPS_HEALTHCHECKS_KEY_FILE\"), the path the key is read from at each refresh (docs/collector.md)",
       "KW_OPS_BACKUP_FOLDERS": "reads KW_OPS_BACKUP_FOLDERS in https://github.com/sdr-ventures/kw-ops at origin/dev 637278b: app/settings.py:126 env.get(\"KW_OPS_BACKUP_FOLDERS\"), split on commas into the folder names under /backups",
       "HTTPS_PROXY": "reads HTTPS_PROXY in https://github.com/sdr-ventures/kw-ops at origin/dev 637278b: app/settings.py:114 env.get(\"HTTPS_PROXY\") or https_proxy, used only for the Healthchecks https tunnel (docs/collector.md Proxy variables)",
-      "KW_OPS_GAMBIT_URL": "reads KW_OPS_GAMBIT_URL in https://github.com/sdr-ventures/kw-ops at origin/dev 401d20a: app/settings.py:121 (env.get(\"KW_OPS_GAMBIT_URL\") or \"\").strip(); blank leaves the late-run probe off"
+      "KW_OPS_GAMBIT_URL": "reads KW_OPS_GAMBIT_URL in https://github.com/sdr-ventures/kw-ops at origin/dev 401d20a: app/settings.py:121 (env.get(\"KW_OPS_GAMBIT_URL\") or \"\").strip(); blank leaves the late-run probe off",
+      "KW_OPS_ENVIRONMENT": "reads KW_OPS_ENVIRONMENT in https://github.com/sdr-ventures/kw-ops at origin/dev 35f4178: app/settings.py:170 (env.get(\"KW_OPS_ENVIRONMENT\") or \"\").strip().lower(); dev or prod, required while alerting is on (SettingsError otherwise), prefixes alert titles"
     },
     "paths": {
       "/backups": "reads /backups via app/settings.py:19 BACKUP_ROOT = \"/backups\", the read-only mount the backup folders are listed under (app/backups.py)",
-      "/run/secrets/healthchecks-ro-key": "reads /run/secrets/healthchecks-ro-key as the default KW_OPS_HEALTHCHECKS_KEY_FILE (app/settings.py:119 names the path; the file is read at each refresh per docs/collector.md)"
+      "/run/secrets/healthchecks-ro-key": "reads /run/secrets/healthchecks-ro-key as the default KW_OPS_HEALTHCHECKS_KEY_FILE (app/settings.py:119 names the path; the file is read at each refresh per docs/collector.md)",
+      "/data": "reads /data via app/state.py:27 DATA = \"/data\", the read-write mount for kw-ops-state.json (alert history, backup run times); without it the service logs state: OFF"
     },
     "declared_for": {
       "/run/secrets/kw-ops": "a later release than the pinned one: kw-ops app/watch.py SECRETS at origin/dev a10fed3 reads the alert-url and deadman-url files there (docs/alerting.md)"
