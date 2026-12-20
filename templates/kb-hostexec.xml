@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<!--
+  kb-hostexec: the kb host change executor (github.com/sdr-ventures/kb-service, image
+  kb-service, KB_MODE=hostexec). Nothing here is specific to any host or operator.
+
+  It claims approved host change requests from kb-service over REST with its own persona token,
+  runs each one as a fixed script on its one host over ssh (KB_EXEC_SSH runs only
+  an action script under KB_EXEC_OPS_DIR, with its input on stdin), reads the host back and posts the
+  result. It holds no database access, publishes no port and keeps nothing between runs. The ssh
+  key, the known_hosts file and the host address are supplied by the operator; none is in this
+  repo or the image.
+
+  HOST SIDE. The host's authorized_keys entry for the key should force the command and allow only
+  the scripts under KB_EXEC_OPS_DIR, from this container's address.
+
+  NETWORK. Put it on the same network as kb-service, so KB_URL can name kb-service by container
+  name. It also needs to reach the host's ssh port.
+
+  HARDENING. Extra Parameters ships empty (repo rule). After import, add these docker run options (each begins with two dashes): read-only; tmpfs /tmp:size=64m; tmpfs /export:size=1m; tmpfs /assets:size=1m; cap-drop=ALL; security-opt no-new-privileges; cpus=1; memory=512m
+  It gives: read-only root, RAM scratch over /tmp and the two paths the image declares as volumes
+  (so no anonymous volume is created), all capabilities dropped, no new privileges, CPU and memory
+  caps. No Docker socket, not privileged.
+-->
+<Container version="2">
+  <Name>kb-hostexec</Name>
+  <Repository>ghcr.io/sdr-ventures/kb-service:v0.192.18</Repository>
+  <Registry>https://github.com/sdr-ventures/kb-service/pkgs/container/kb-service</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/sdr-ventures/kb-service/issues</Support>
+  <Project>https://github.com/sdr-ventures/kb-service</Project>
+  <Overview>The kb host change executor: claims approved host change requests from kb-service, runs each as a fixed script on its one host over ssh, reads the host back and posts the result. No port, no database, no data volume; one persona token and one ssh key. Needs kb-service on the same network.</Overview>
+  <Description>Runs approved kb host change requests on one host over ssh (kb-service in hostexec mode).</Description>
+  <Category>Productivity: Tools:Utilities</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/sdr-ventures/unraid-templates/main/templates/kb-hostexec.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/sdr-ventures/unraid-templates/main/icons/kb-hostexec.png</Icon>
+  <ExtraParams/>
+  <DateInstalled/>
+  <Config Name="KB_MODE" Target="KB_MODE" Default="hostexec" Mode="" Description="REQUIRED. Run the host change executor only. Leave hostexec." Type="Variable" Display="always" Required="true" Mask="false">hostexec</Config>
+  <Config Name="KB_URL" Target="KB_URL" Default="" Mode="" Description="REQUIRED. kb-service's base URL on the shared network, e.g. http://kb-service:8000." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="KB_TOKEN" Target="KB_TOKEN" Default="" Mode="" Description="REQUIRED. This executor's kb persona token; kb-service must list the persona in KB_PERSONA_TOKENS, map it to a role in KB_ROLES, and list that role in KB_HOSTREQ_EXECUTORS." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="KB_EXEC_HOST" Target="KB_EXEC_HOST" Default="" Mode="" Description="REQUIRED. The one host this executor serves, as kb-service names it in KB_HOSTREQ_HOSTS (lower case)." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="KB_EXEC_OPS_DIR" Target="KB_EXEC_OPS_DIR" Default="" Mode="" Description="REQUIRED. Absolute folder on the host that holds the action scripts; only scripts there are run." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="KB_EXEC_SSH" Target="KB_EXEC_SSH" Default="/app/scripts/exec_ssh" Mode="" Description="REQUIRED. The ssh wrapper shipped in the image. Leave /app/scripts/exec_ssh." Type="Variable" Display="always" Required="true" Mask="false">/app/scripts/exec_ssh</Config>
+  <Config Name="KB_EXEC_SSH_TARGETS" Target="KB_EXEC_SSH_TARGETS" Default="" Mode="" Description="REQUIRED. JSON mapping the host name to its ssh login, e.g. {&quot;myhost&quot;: &quot;root@host-address&quot;}." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="KB_EXEC_CRED_ROLE" Target="KB_EXEC_CRED_ROLE" Default="" Mode="" Description="The kb role every credential use by the host scripts is logged under; set it to this executor's role. Blank falls back to the container name." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="TZ" Target="TZ" Default="America/Chicago" Mode="" Description="Time zone of the executor's log lines." Type="Variable" Display="advanced" Required="false" Mask="false">America/Chicago</Config>
+  <Config Name="Keys" Target="/keys" Default="" Mode="ro" Description="REQUIRED. Folder holding id_ed25519 (the executor's private key) and known_hosts (the host's key), read-only, owner 99:100, mode 600. Set per host, for example the executor's appdata keys folder." Type="Path" Display="always" Required="true" Mask="false"/>
+</Container>

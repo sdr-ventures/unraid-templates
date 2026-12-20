@@ -133,6 +133,7 @@ FLEET_PINNED_BY_DESIGN: frozenset[tuple[str, str]] = frozenset({
     ("kb-service", "ghcr.io/sdr-ventures/kb-service:v0.192.18"),
     ("kw-embedder", "ghcr.io/sdr-ventures/kb-service:v0.192.18"),
     ("kb-runner", "ghcr.io/sdr-ventures/kb-service:v0.192.18"),
+    ("kb-hostexec", "ghcr.io/sdr-ventures/kb-service:v0.192.18"),
     ("kb-learn", "ghcr.io/sdr-ventures/kb-service:v0.192.18"),
     ("kw-extractor", "ghcr.io/sdr-ventures/kb-service:v0.192.18"),
     ("kb-ingest", "ghcr.io/sdr-ventures/kb-ingest:v0.192.18"),
