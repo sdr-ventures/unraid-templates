@@ -6,7 +6,7 @@
     "kb-service": [{"type": "Variable", "target": "KB_WATCHDOG_PING_URL", "why": "each host pings its own health check"}],
     "kb-webui": [{"type": "Variable", "target": "FORWARDED_ALLOW_IPS", "why": "the address of the reverse proxy in front of that host"}],
     "kb-learn": [{"type": "Path", "target": "/facts", "why": "the host's own facts folder"}],
-    "kb-hostexec": [{"type": "Variable", "target": "KB_EXEC_HOST", "why": "each host's executor serves only that host"}, {"type": "Variable", "target": "KB_EXEC_SSH_TARGETS", "why": "that host's own ssh login"}, {"type": "Variable", "target": "KB_TOKEN", "why": "each host's executor has its own persona token"}, {"type": "Variable", "target": "KB_EXEC_CRED_ROLE", "why": "credential use is logged under that host's executor role"}, {"type": "Path", "target": "/keys", "why": "the host's own executor key folder"}]
+    "kb-hostexec": [{"type": "Variable", "target": "KB_EXEC_HOST", "why": "each host's executor serves only that host"}, {"type": "Variable", "target": "KB_EXEC_SSH_TARGETS", "why": "that host's own ssh login"}, {"type": "Variable", "target": "KB_TOKEN", "why": "each host's executor has its own persona token"}, {"type": "Variable", "target": "KB_EXEC_CRED_ROLE", "why": "credential use is logged under that host's executor role"}, {"type": "Path", "target": "/keys", "why": "the host's own executor key folder"}, {"type": "Variable", "target": "KB_AGENT_LLM_KEY", "why": "each host's agent has its own litellm key and daily budget"}]
   },
   "tz_not_yet_declared": ["kb-postgres", "kb-redis", "kb-litellm", "kb-embed", "kb-webui", "kb-browser", "kb-ingest"],
   "tz_not_yet_why": {
