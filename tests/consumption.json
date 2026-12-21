@@ -590,7 +590,8 @@
       "KB_EXEC_CRED_ROLE": "reads KB_EXEC_CRED_ROLE in https://github.com/sdr-ventures/kb-service at v0.192.24: kb_service/hostexec.py:407 env.get(\"KB_EXEC_CRED_ROLE\") (CRED_ROLE every credential use is logged under, passed on stdin at :174 and in the payload)",
       "TZ": "reads TZ in https://github.com/sdr-ventures/kb-service at v0.192.24: kb_service/hostexec.py:37 CLEAN_ENV and :174 os.environ[k] for k in CLEAN_ENV pass TZ to the wrapper",
       "KB_AGENT": "reads KB_AGENT in https://github.com/sdr-ventures/kb-service at v0.192.24: kb_service/hostexec.py:449 env.get(\"KB_AGENT\", \"off\") == \"on\" starts kb_service/agent.py run in a thread",
-      "KB_AGENT_LLM_KEY": "reads KB_AGENT_LLM_KEY in https://github.com/sdr-ventures/kb-service at v0.192.24: kb_service/agent.py:117 env.get(\"KB_AGENT_LLM_KEY\") (the agent's ANTHROPIC_API_KEY for its kb-litellm calls)"
+      "KB_AGENT_LLM_KEY": "reads KB_AGENT_LLM_KEY in https://github.com/sdr-ventures/kb-service at v0.192.24: kb_service/agent.py:117 env.get(\"KB_AGENT_LLM_KEY\") (the agent's ANTHROPIC_API_KEY for its kb-litellm calls)",
+      "KB_AGENT_MODEL": "reads KB_AGENT_MODEL in https://github.com/sdr-ventures/kb-service at v0.192.24: kb_service/agent.py:115 env.get(\"KB_AGENT_MODEL\") (the model in ClaudeAgentOptions)"
     },
     "paths": {
       "/keys": "reads /keys in https://github.com/sdr-ventures/kb-service at v0.192.24: kb_service/exec_ssh.py:40 the default key /keys/id_ed25519 and :41 the default known_hosts /keys/known_hosts, passed to ssh -i and UserKnownHostsFile"
