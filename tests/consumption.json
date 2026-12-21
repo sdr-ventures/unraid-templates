@@ -444,7 +444,7 @@
     },
     "declared_for": {}
   },
-  "kw-embedder": {
+  "kb-embedder": {
     "no_local_consumer": false,
     "vars": {
       "TZ": "reads TZ via the container's own libc, not app code (python:3.12-slim-bookworm image; https://github.com/sdr-ventures/kb-service at v0.192.26): kb_service/logsetup.py:10 logging.basicConfig with FORMAT (line 6) %(asctime)s stamps every log line with the process's local time, which libc resolves from TZ; kb_service/__main__.py:22 setup_logging() runs in this mode (KB_MODE embedder); the application names its own zones (ZoneInfo(\"America/Chicago\")) wherever it needs a fixed one, so TZ moves only the log stamps",
@@ -459,7 +459,7 @@
     "paths": {},
     "declared_for": {}
   },
-  "kw-extractor": {
+  "kb-extractor": {
     "no_local_consumer": false,
     "vars": {
       "TZ": "reads TZ via the container's own libc, not app code (python:3.12-slim-bookworm image; https://github.com/sdr-ventures/kb-service at v0.192.26): kb_service/logsetup.py:10 logging.basicConfig with FORMAT (line 6) %(asctime)s stamps every log line with the process's local time, which libc resolves from TZ; kb_service/__main__.py:22 setup_logging() runs in this mode (KB_MODE extractor); the application names its own zones (ZoneInfo(\"America/Chicago\")) wherever it needs a fixed one, so TZ moves only the log stamps",

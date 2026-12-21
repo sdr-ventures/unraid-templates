@@ -131,11 +131,11 @@ FLEET_OWNER = "sdr-ventures"
 # names the release its live instance runs.
 FLEET_PINNED_BY_DESIGN: frozenset[tuple[str, str]] = frozenset({
     ("kb-service", "ghcr.io/sdr-ventures/kb-service:v0.192.26"),
-    ("kw-embedder", "ghcr.io/sdr-ventures/kb-service:v0.192.26"),
+    ("kb-embedder", "ghcr.io/sdr-ventures/kb-service:v0.192.26"),
     ("kb-runner", "ghcr.io/sdr-ventures/kb-service:v0.192.26"),
     ("kb-hostexec", "ghcr.io/sdr-ventures/kb-service:v0.192.26"),
     ("kb-learn", "ghcr.io/sdr-ventures/kb-service:v0.192.26"),
-    ("kw-extractor", "ghcr.io/sdr-ventures/kb-service:v0.192.26"),
+    ("kb-extractor", "ghcr.io/sdr-ventures/kb-service:v0.192.26"),
     ("kb-ingest", "ghcr.io/sdr-ventures/kb-ingest:v0.192.26"),
     # kw-ops has no :stable yet (the first non-rc tag is the PM's to cut), so it runs the published
     # release candidate. Moves to a vX.Y.Z when a release is cut.
@@ -901,7 +901,7 @@ KW_CONTAINERS = [n for n in NAMES if n.startswith("kw-")]
 
 def test_no_two_kw_containers_share_an_icon_file():
     # A KW container shows its own icon. Two KW templates pointing at one file (kw-vault shipped
-    # kw-extractor's bytes) is the defect; a shared file is allowed only for the same image, and
+    # kb-extractor's bytes) is the defect; a shared file is allowed only for the same image, and
     # no two KW containers are one image.
     assert len(KW_CONTAINERS) >= 2, f"no KW templates found in {NAMES!r}"
     by_digest = {}

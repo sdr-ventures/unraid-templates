@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!--
-  kw-extractor - the finance platform's statement reader: kb-service run in extractor mode
+  kb-extractor - the finance platform's statement reader: kb-service run in extractor mode
   (github.com/sdr-ventures/kb-service, image kb-service, KB_MODE=extractor). Nothing here is
   specific to any host or operator.
 
@@ -38,7 +38,7 @@
   milliseconds, nothing of the input. A slow or failing kb-service never fails or delays a call.
 -->
 <Container version="2">
-  <Name>kw-extractor</Name>
+  <Name>kb-extractor</Name>
   <Repository>ghcr.io/sdr-ventures/kb-service:v0.192.26</Repository>
   <Registry>https://github.com/sdr-ventures/kb-service/pkgs/container/kb-service</Registry>
   <Network>bridge</Network>
@@ -49,8 +49,8 @@
   <Overview>The statement reader for the finance platform: turns a PDF statement into structured accounts and positions using a local model. When kw-core asks for a backup run and a backup key is set, it uses Haiku with account numbers masked. Stateless, no data volume, one bearer, reachable only on the internal network.</Overview>
   <Category>Productivity: Tools:Utilities</Category>
   <WebUI/>
-  <TemplateURL>https://raw.githubusercontent.com/sdr-ventures/unraid-templates/main/templates/kw-extractor.xml</TemplateURL>
-  <Icon>https://raw.githubusercontent.com/sdr-ventures/unraid-templates/main/icons/kw-extractor.png</Icon>
+  <TemplateURL>https://raw.githubusercontent.com/sdr-ventures/unraid-templates/main/templates/kb-extractor.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/sdr-ventures/unraid-templates/main/icons/kb-extractor.png</Icon>
   <ExtraParams/>
   <DateInstalled/>
   <Description>Statement reader for the finance platform. No data kept.</Description>
@@ -65,6 +65,6 @@
   <Config Name="KB_EXTRACT_BACKUP_MODEL" Target="KB_EXTRACT_BACKUP_MODEL" Default="" Mode="" Description="Model name the backup run asks the router for, when KB_EXTRACT_BACKUP_KEY is set. Blank: the app asks for claude-haiku. Set it only if the router lists another name." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="HTTP_PROXY" Target="HTTP_PROXY" Default="" Mode="" Description="Optional. Egress proxy URL, for example http://proxy.example:3128, when the router is outside the internal network. Blank means a direct connection." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="NO_PROXY" Target="NO_PROXY" Default="" Mode="" Description="Optional. Comma-separated hosts that skip HTTP_PROXY, such as the router's own name. Blank means none." Type="Variable" Display="advanced" Required="false" Mask="false"/>
-  <Config Name="KB_USAGE_URL" Target="KB_USAGE_URL" Default="" Mode="" Description="Optional (kb-service 0.146.0 and later). Base URL of kb-service, to report each model call (group, status, tokens, milliseconds; nothing of the input) into its model_calls. Either this or KB_USAGE_TOKEN blank: nothing reported. kb-service must be reachable from this container's network (on kw-extractor through HTTP_PROXY when set)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="KB_USAGE_URL" Target="KB_USAGE_URL" Default="" Mode="" Description="Optional (kb-service 0.146.0 and later). Base URL of kb-service, to report each model call (group, status, tokens, milliseconds; nothing of the input) into its model_calls. Either this or KB_USAGE_TOKEN blank: nothing reported. kb-service must be reachable from this container's network (on kb-extractor through HTTP_PROXY when set)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="KB_USAGE_TOKEN" Target="KB_USAGE_TOKEN" Default="" Mode="" Description="Optional (kb-service 0.146.0 and later). The kb usage persona's bearer: it may only post model-call rows. Either this or KB_USAGE_URL blank: nothing reported." Type="Variable" Display="advanced" Required="false" Mask="true"/>
 </Container>
