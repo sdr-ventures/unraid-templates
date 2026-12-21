@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!--
-  kw-embedder - the finance platform's embedding engine: kb-service run in embedder mode
+  kb-embedder - the finance platform's embedding engine: kb-service run in embedder mode
   (github.com/sdr-ventures/kb-service, image kb-service, KB_MODE=embedder). Nothing here is
   specific to any host or operator.
 
@@ -29,7 +29,7 @@
   milliseconds, nothing of the input. A slow or failing kb-service never fails or delays a call.
 -->
 <Container version="2">
-  <Name>kw-embedder</Name>
+  <Name>kb-embedder</Name>
   <Repository>ghcr.io/sdr-ventures/kb-service:v0.192.26</Repository>
   <Registry>https://github.com/sdr-ventures/kb-service/pkgs/container/kb-service</Registry>
   <Network>bridge</Network>
@@ -40,8 +40,8 @@
   <Overview>The embedding engine for the finance platform: turns text into vectors for kw-core. Stateless, no data volume, one bearer, reachable only on the internal network. Needs a model server reachable on that network and a token shared with kw-core.</Overview>
   <Category>Productivity: Tools:Utilities</Category>
   <WebUI/>
-  <TemplateURL>https://raw.githubusercontent.com/sdr-ventures/unraid-templates/main/templates/kw-embedder.xml</TemplateURL>
-  <Icon>https://raw.githubusercontent.com/sdr-ventures/unraid-templates/main/icons/kw-embedder.png</Icon>
+  <TemplateURL>https://raw.githubusercontent.com/sdr-ventures/unraid-templates/main/templates/kb-embedder.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/sdr-ventures/unraid-templates/main/icons/kb-embedder.png</Icon>
   <ExtraParams/>
   <DateInstalled/>
   <Description>Embedding engine for the finance platform. No data kept.</Description>
@@ -51,6 +51,6 @@
   <Config Name="KB_EMBED_BASE_URL" Target="KB_EMBED_BASE_URL" Default="" Mode="" Description="REQUIRED. OpenAI-style embeddings endpoint of the model server on the same internal network, ending in /v1." Type="Variable" Display="always" Required="true" Mask="false"></Config>
   <Config Name="KB_EMBED_MODEL" Target="KB_EMBED_MODEL" Default="qwen3-embedding:0.6b" Mode="" Description="REQUIRED. Embedding model name as the model server lists it." Type="Variable" Display="always" Required="true" Mask="false">qwen3-embedding:0.6b</Config>
   <Config Name="KB_EMBED_API_KEY" Target="KB_EMBED_API_KEY" Default="" Mode="" Description="Optional. Key for the model server above, sent as its bearer token. Blank if the model server takes none." Type="Variable" Display="advanced" Required="false" Mask="true"/>
-  <Config Name="KB_USAGE_URL" Target="KB_USAGE_URL" Default="" Mode="" Description="Optional (kb-service 0.146.0 and later). Base URL of kb-service, to report each model call (group, status, tokens, milliseconds; nothing of the input) into its model_calls. Either this or KB_USAGE_TOKEN blank: nothing reported. kb-service must be reachable from this container's network (on kw-extractor through HTTP_PROXY when set)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="KB_USAGE_URL" Target="KB_USAGE_URL" Default="" Mode="" Description="Optional (kb-service 0.146.0 and later). Base URL of kb-service, to report each model call (group, status, tokens, milliseconds; nothing of the input) into its model_calls. Either this or KB_USAGE_TOKEN blank: nothing reported. kb-service must be reachable from this container's network (on kb-extractor through HTTP_PROXY when set)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="KB_USAGE_TOKEN" Target="KB_USAGE_TOKEN" Default="" Mode="" Description="Optional (kb-service 0.146.0 and later). The kb usage persona's bearer: it may only post model-call rows. Either this or KB_USAGE_URL blank: nothing reported." Type="Variable" Display="advanced" Required="false" Mask="true"/>
 </Container>
