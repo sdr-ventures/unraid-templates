@@ -318,11 +318,13 @@
       "KB_WORKER_PERSONAS": "reads KB_WORKER_PERSONAS in https://github.com/sdr-ventures/kb-service at v0.192.27: kb_service/config.py:146 _names(env, \"KB_WORKER_PERSONAS\", \"ingest-worker\"); kb_service/api_jobs.py:84 refuses a claim from a persona not in it",
       "KB_HOSTREQ_HOSTS": "reads KB_HOSTREQ_HOSTS in https://github.com/sdr-ventures/kb-service at v0.192.27: kb_service/config.py:173 _names(env, \"KB_HOSTREQ_HOSTS\", \"\"); kb_service/hostreq.py:462 refuses a request for a host not in it",
       "KB_HOSTREQ_EXECUTORS": "reads KB_HOSTREQ_EXECUTORS in https://github.com/sdr-ventures/kb-service at v0.192.27: kb_service/config.py:178 _names(env, \"KB_HOSTREQ_EXECUTORS\", \"System Admin,KB Analyst\"); kb_service/hostreq.py:232 only those roles list every role's requests",
-      "KB_FILES_VAULT_KEY": "reads KB_FILES_VAULT_KEY in https://github.com/sdr-ventures/kb-service at v0.192.27: kb_service/config.py:409-410 _vault_key reads env KB_FILES_VAULT_KEY (base64 of 32 bytes, ConfigError otherwise); kb_service/files.py:170-173 encrypts private projects' files with it"
+      "KB_FILES_VAULT_KEY": "reads KB_FILES_VAULT_KEY in https://github.com/sdr-ventures/kb-service at v0.192.27: kb_service/config.py:409-410 _vault_key reads env KB_FILES_VAULT_KEY (base64 of 32 bytes, ConfigError otherwise); kb_service/files.py:170-173 encrypts private projects' files with it",
+      "KB_HOSTREQ_BACKUP_WINDOWS": "reads KB_HOSTREQ_BACKUP_WINDOWS in https://github.com/sdr-ventures/kb-service at v0.192.27: kb_service/config.py:176 env.get(\"KB_HOSTREQ_BACKUP_WINDOWS\", \"\"); kb_service/hostreq_rules.py:649 and kb_service/hostreq.py:422 load the file it names and apply its blackout windows to host change requests"
     },
     "paths": {
       "/drop": "reads /drop via KB_FUND_INBOX=/drop (kb_service/config.py:158), watched at kb_service/fundjobs.py:261 and read by funds.ingest_inbox (kb_service/funds.py:641) in https://github.com/sdr-ventures/kb-service at v0.192.27",
-      "/files": "reads /files in https://github.com/sdr-ventures/kb-service at v0.192.27: KB_FILES_ROOT names it (kb_service/config.py:134); kb_service/files.py:74-77 keeps <project>/<path> current versions, .versions/ and .uploads/ there; Dockerfile:49 declares the volume"
+      "/files": "reads /files in https://github.com/sdr-ventures/kb-service at v0.192.27: KB_FILES_ROOT names it (kb_service/config.py:134); kb_service/files.py:74-77 keeps <project>/<path> current versions, .versions/ and .uploads/ there; Dockerfile:49 declares the volume",
+      "/backup-windows": "reads /backup-windows in https://github.com/sdr-ventures/kb-service at v0.192.27: KB_HOSTREQ_BACKUP_WINDOWS names a file in it (kb_service/config.py:176); kb_service/hostreq_rules.py:353-372 load_windows reads it, never writes"
     },
     "declared_for": {
       "KB_EXPORT_DIR": "kb-service nightly export (kb_export(), not in slice 1; KB_Stack_Stage0_Design.md sections 1 and 6): writes the plain-file export the restore drill rebuilds from",
