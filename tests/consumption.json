@@ -62,6 +62,7 @@
     },
     "paths": {
       "/backups": "reads /backups via BACKUP_DIR = Path('/backups') at app/backup.py:49 (nightly pg_dump target)",
+      "/run/secrets/kw-core": "reads /run/secrets/kw-core via FOLDER = Path(\"/run/secrets/kw-core\") at app/secret_files.py (one file per secret, each named in app/config.py); an absent folder means every secret comes from its Variable",
       "/keystore": "reads /keystore via app/core/keystore.py:48 (DirectoryKeyStore.root, settings.key_store_path); app/config.py:116 default key_store_path is \"/keystore\"; the store checks it at boot and refuses to start when it is missing or not writable"
     },
     "declared_for": {
