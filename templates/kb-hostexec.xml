@@ -23,7 +23,7 @@
 -->
 <Container version="2">
   <Name>kb-hostexec</Name>
-  <Repository>ghcr.io/sdr-ventures/kb-service:v0.192.35</Repository>
+  <Repository>ghcr.io/sdr-ventures/kb-service:v0.192.37</Repository>
   <Registry>https://github.com/sdr-ventures/kb-service/pkgs/container/kb-service</Registry>
   <Network>bridge</Network>
   <Shell>bash</Shell>
@@ -49,6 +49,9 @@
   <Config Name="KB_AGENT" Target="KB_AGENT" Default="off" Mode="" Description="on: also run the machine bot's AI agent (Agent SDK): it diagnoses this host's open alerts read-only, works bot tasks queued for this host, and fixes only by submitting host change requests. off: the executor only." Type="Variable" Display="always" Required="false" Mask="false">off</Config>
   <Config Name="KB_AGENT_LLM_KEY" Target="KB_AGENT_LLM_KEY" Default="" Mode="" Description="The agent's own kb-litellm virtual key (its daily budget is the bot's cap). Needed when KB_AGENT is on." Type="Variable" Display="always" Required="false" Mask="true"></Config>
   <Config Name="KB_AGENT_MODEL" Target="KB_AGENT_MODEL" Default="claude-haiku-5-5" Mode="" Description="The model the agent asks kb-litellm for: a real model id Claude Code knows (its cost limits use it), served by a kb-litellm group or alias." Type="Variable" Display="advanced" Required="false" Mask="false">claude-haiku-5-5</Config>
+  <Config Name="KB_AGENT_LLM_URL" Target="KB_AGENT_LLM_URL" Default="" Mode="" Description="Base URL of the agent's model calls. Blank: http://kb-litellm:4000, for an executor on kb-litellm's network. On another host: kb-service's URL plus /llm, e.g. http://kb-host:8000/llm." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="KB_AGENT_HEARTBEAT" Target="KB_AGENT_HEARTBEAT" Default="off" Mode="" Description="on: the agent posts a heartbeat event to kb-service every minute, so a silent bot shows. off: none." Type="Variable" Display="advanced" Required="false" Mask="false">off</Config>
+  <Config Name="KB_EXEC_RUNNER_WATCH" Target="KB_EXEC_RUNNER_WATCH" Default="" Mode="" Description="The number of the kb decision that approves CI runner image rebuilds on this host. Set: once a day it compares the host's runners with GitHub's latest runner release and submits a runner_image_rebuild request when they are behind. Blank: off." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="TZ" Target="TZ" Default="America/Chicago" Mode="" Description="Time zone of the executor's log lines." Type="Variable" Display="advanced" Required="false" Mask="false">America/Chicago</Config>
   <Config Name="Keys" Target="/keys" Default="" Mode="ro" Description="REQUIRED. Folder holding id_ed25519 (the executor's private key) and known_hosts (the host's key), read-only, owner 99:100, mode 600. Set per host, for example the executor's appdata keys folder." Type="Path" Display="always" Required="true" Mask="false"/>
 </Container>
