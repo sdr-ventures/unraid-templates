@@ -513,7 +513,8 @@
   "kw-vault": {
     "no_local_consumer": false,
     "vars": {
-      "KW_VAULT_BEARER_SHA256": "reads KW_VAULT_BEARER_SHA256 in https://github.com/sdr-ventures/kw-vault at origin/dev: app/main.py:51 accepted_verifiers(os.environ.get(VERIFIER_SETTING)) with VERIFIER_SETTING = \"KW_VAULT_BEARER_SHA256\" (app/main.py:28); boot refuses without it"
+      "KW_VAULT_BEARER_SHA256": "reads KW_VAULT_BEARER_SHA256 in https://github.com/sdr-ventures/kw-vault at origin/dev: app/main.py accepted_verifiers(os.environ.get(VERIFIER_SETTING), os.environ.get(NEXT_VERIFIER_SETTING)) with VERIFIER_SETTING = \"KW_VAULT_BEARER_SHA256\"; boot refuses without it",
+      "KW_VAULT_BEARER_SHA256_NEXT": "reads KW_VAULT_BEARER_SHA256_NEXT in https://github.com/sdr-ventures/kw-vault at origin/dev b7fbedf: app/main.py NEXT_VERIFIER_SETTING, the second argument of accepted_verifiers; optional"
     },
     "paths": {},
     "declared_for": {}
