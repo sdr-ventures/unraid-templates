@@ -41,7 +41,8 @@
                               KB_WATCHDOG_PING_URL, KB_WATCH_OLLAMA_URL, KB_TRACEMALLOC, KB_LANES, KB_FILES_NO_INDEX, KB_FUND_MODEL,
                               KB_FETCH_CONTACT, KB_FUND_INBOX, KB_FUND_KEEP, KB_LLM_FORWARD_URL,
                               KB_TAPE_URL, KB_TAPE_CLIENT_ID, KB_TAPE_CLIENT_SECRET, KB_FILES_ROOT,
-                              KB_HC_TITAN_KEY, KB_HC_GENISYS_KEY, KB_FRAMES_MAX, KB_FRAMES_DAY_USD
+                              KB_HC_TITAN_KEY, KB_HC_GENISYS_KEY, KB_FRAMES_MAX, KB_FRAMES_DAY_USD,
+                              KB_BELLS_REPO, KB_BELLS_TOKEN
       kb_service/watchdog.py  every 5 minutes: checks the kb stack, messages KB Analyst on change, pings healthchecks
       kb_service/__main__.py  listens on 0.0.0.0:8000; exits 2 when configuration is unusable
       kb_service/app.py       GET /health returns {"status": "ok"}; migrations run at start
@@ -97,6 +98,8 @@
   <Config Name="KB_FUND_MODEL" Target="KB_FUND_MODEL" Default="claude-haiku" Mode="" Description="Router model group (kb-litellm) for the second, independent read of fund distribution notices (Shared kb doc KB_Fund_Datasets.md). Public documents only. Blank means claude-haiku." Type="Variable" Display="advanced" Required="false" Mask="false">claude-haiku</Config>
   <Config Name="KB_FRAMES_MAX" Target="KB_FRAMES_MAX" Default="0" Mode="" Description="Frames read per video or reel at most when it is ingested: what is on screen (charts, code, slides) goes into the item beside the transcript. 0 turns it off; 30 is a sensible start." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
   <Config Name="KB_FRAMES_DAY_USD" Target="KB_FRAMES_DAY_USD" Default="1.0" Mode="" Description="Paid frame reads stop for the UTC day once that day&apos;s spend reaches this many US dollars." Type="Variable" Display="advanced" Required="false" Mask="false">1.0</Config>
+  <Config Name="KB_BELLS_REPO" Target="KB_BELLS_REPO" Default="" Mode="" Description="Optional. The doorbell: owner/name of the GitHub repository whose open pull requests titled &quot;Mailbox: (role)&quot; wake the role sessions. With KB_BELLS_TOKEN also set, every new kb message rings its role, at most once a minute. Blank turns it off." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="KB_BELLS_TOKEN" Target="KB_BELLS_TOKEN" Default="" Mode="" Description="Optional. A fine-grained GitHub token for that one repository only, pull requests read and write. Never logged." Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="KB_FETCH_CONTACT" Target="KB_FETCH_CONTACT" Default="" Mode="" Description="Contact mailbox named in the fund fetcher&apos;s User-Agent (SEC EDGAR asks automated readers for one). Set per host; blank sends no address." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="KB_FILES_ROOT" Target="KB_FILES_ROOT" Default="" Mode="" Description="Where project files are kept inside the container: /files when the Files path is mapped; blank turns the file tools off." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="KB_HC_TITAN_KEY" Target="KB_HC_TITAN_KEY" Default="" Mode="" Description="Optional. healthchecks.io API key for the primary host's project. kb-service only reads with it (checks and pings, hourly) to record job start and end times in infra tracking; blank = that project is not collected." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
