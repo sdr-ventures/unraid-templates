@@ -421,7 +421,8 @@
   "clamav-updater": {
     "no_local_consumer": false,
     "vars": {
-      "CLAMAV_NO_CLAMD": "reads CLAMAV_NO_CLAMD via the clamav/clamav 1.5.4-debian image entrypoint (clamav-docker clamav/README-debian.md, 'Controlling the container': default false; true stops clamd from starting)"
+      "CLAMAV_NO_CLAMD": "reads CLAMAV_NO_CLAMD via the clamav/clamav 1.5.4-debian image entrypoint (clamav-docker clamav/README-debian.md, 'Controlling the container': default false; true stops clamd from starting)",
+      "FRESHCLAM_CHECKS": "reads FRESHCLAM_CHECKS via the clamav/clamav 1.5.x-debian image entrypoint /init (freshclam --checks=\"${FRESHCLAM_CHECKS:-1}\"; clamav-docker clamav/README-debian.md, 'Controlling the container': default 1)"
     },
     "paths": {
       "/var/lib/clamav": "reads /var/lib/clamav via the clamav/clamav image: freshclam writes the signature databases to the database directory (clamav-docker clamav/README-debian.md, 'Controlling the container')"
