@@ -130,13 +130,13 @@ FLEET_OWNER = "sdr-ventures"
 # The kb stack publishes only vX.Y.Z release tags (PUBLISHED_TAG_RULE below), so each template
 # names the release its live instance runs.
 FLEET_PINNED_BY_DESIGN: frozenset[tuple[str, str]] = frozenset({
-    ("kb-service", "ghcr.io/sdr-ventures/kb-service:v0.192.55"),
-    ("kb-embedder", "ghcr.io/sdr-ventures/kb-service:v0.192.55"),
-    ("kb-runner", "ghcr.io/sdr-ventures/kb-service:v0.192.55"),
-    ("kb-hostexec", "ghcr.io/sdr-ventures/kb-service:v0.192.55"),
-    ("kb-learn", "ghcr.io/sdr-ventures/kb-service:v0.192.55"),
-    ("kb-extractor", "ghcr.io/sdr-ventures/kb-service:v0.192.55"),
-    ("kb-ingest", "ghcr.io/sdr-ventures/kb-ingest:v0.192.55"),
+    ("kb-service", "ghcr.io/sdr-ventures/kb-service:v0.192.56"),
+    ("kb-embedder", "ghcr.io/sdr-ventures/kb-service:v0.192.56"),
+    ("kb-runner", "ghcr.io/sdr-ventures/kb-service:v0.192.56"),
+    ("kb-hostexec", "ghcr.io/sdr-ventures/kb-service:v0.192.56"),
+    ("kb-learn", "ghcr.io/sdr-ventures/kb-service:v0.192.56"),
+    ("kb-extractor", "ghcr.io/sdr-ventures/kb-service:v0.192.56"),
+    ("kb-ingest", "ghcr.io/sdr-ventures/kb-ingest:v0.192.56"),
     # kw-ops has no :stable yet (the first non-rc tag is the PM's to cut), so it runs the published
     # release candidate. Moves to a vX.Y.Z when a release is cut.
     ("kw-ops", "ghcr.io/sdr-ventures/kw-ops:v0.1.0-rc.4"),
