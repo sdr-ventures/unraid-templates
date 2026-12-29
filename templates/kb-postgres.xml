@@ -30,6 +30,12 @@
   POSTGRES_PASSWORD, POSTGRES_USER and POSTGRES_DB are read by the upstream postgres image's
   entrypoint on the FIRST start of an empty data directory only; changing them afterwards
   does not change an existing database.
+
+  RUN PERMIT (two hosts, one of them the live copy). With KB_PERMIT_CHECK=on, PostArgs starts
+  kb_pg_start.sh (kb-service repo, tools/kbvote) from the mounted folder /kb-start: a primary
+  runs only while the host's vote program renews its permit, a copy needs none. Anything but on:
+  the image starts exactly as it does without PostArgs. Script missing while on: no start.
+  Tailscale must stay OFF on this template: with it on, Unraid splits PostArgs at the first ';'.
 -->
 <Container version="2">
   <Name>kb-postgres</Name>
@@ -46,7 +52,7 @@
   <TemplateURL>https://raw.githubusercontent.com/sdr-ventures/unraid-templates/main/templates/kb-postgres.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/sdr-ventures/unraid-templates/main/icons/kb-postgres.png</Icon>
   <ExtraParams/>
-  <PostArgs/>
+  <PostArgs>sh -c 'if [ "$KB_PERMIT_CHECK" != on ]; then exec docker-entrypoint.sh postgres; fi; exec sh /kb-start/kb_pg_start.sh postgres'</PostArgs>
   <DateInstalled/>
   <Description>PostgreSQL 17 with pgvector for the knowledge library. Start this first. Reachable only on the kb network; publishes no host port.</Description>
 
@@ -54,4 +60,7 @@
   <Config Name="POSTGRES_PASSWORD" Target="POSTGRES_PASSWORD" Default="" Mode="" Description="REQUIRED. Password of the database user, set at the first start of an empty data directory. Use a long random value and give the same one to kb-service." Type="Variable" Display="always" Required="true" Mask="true"/>
   <Config Name="POSTGRES_USER" Target="POSTGRES_USER" Default="kb" Mode="" Description="Database user created at the first start." Type="Variable" Display="always" Required="true" Mask="false">kb</Config>
   <Config Name="POSTGRES_DB" Target="POSTGRES_DB" Default="kb" Mode="" Description="Database created at the first start." Type="Variable" Display="always" Required="true" Mask="false">kb</Config>
+  <Config Name="KB_PERMIT_CHECK" Target="KB_PERMIT_CHECK" Default="off" Mode="" Description="on: a primary database runs only with a valid run permit from the vote program on this host (kb-service repo, tools/kbvote); without one it waits, and stops when the permit runs out. off: starts as the stock image. Turn on only when the vote program runs on this host and both paths below are set." Type="Variable" Display="advanced" Required="false" Mask="false">off</Config>
+  <Config Name="Start script" Target="/kb-start" Default="" Mode="ro" Description="Folder holding only kb_pg_start.sh, read-only. Needed with KB_PERMIT_CHECK=on. Set per host; no Default, because Unraid creates a missing host folder." Type="Path" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Run permit" Target="/kbvote" Default="" Mode="ro" Description="The vote program's permit folder, read-only: the folder, not the file (it is replaced by a rename). Needed with KB_PERMIT_CHECK=on. Set per host; no Default." Type="Path" Display="advanced" Required="false" Mask="false"/>
 </Container>

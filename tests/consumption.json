@@ -189,10 +189,13 @@
     "vars": {
       "POSTGRES_PASSWORD": "reads POSTGRES_PASSWORD in the stock postgres image's docker-entrypoint.sh (docker_setup_env / docker_setup_db, first start of an empty data directory); upstream reference https://github.com/docker-library/docs/blob/master/postgres/README.md#postgres_password; pgvector/pgvector is a thin layer over that image",
       "POSTGRES_USER": "reads POSTGRES_USER in the stock postgres image's docker-entrypoint.sh (docker_setup_env, first start only); upstream reference https://github.com/docker-library/docs/blob/master/postgres/README.md#postgres_user",
-      "POSTGRES_DB": "reads POSTGRES_DB in the stock postgres image's docker-entrypoint.sh (docker_setup_env / docker_setup_db, first start only); upstream reference https://github.com/docker-library/docs/blob/master/postgres/README.md#postgres_db"
+      "POSTGRES_DB": "reads POSTGRES_DB in the stock postgres image's docker-entrypoint.sh (docker_setup_env / docker_setup_db, first start only); upstream reference https://github.com/docker-library/docs/blob/master/postgres/README.md#postgres_db",
+      "KB_PERMIT_CHECK": "reads KB_PERMIT_CHECK in https://github.com/sdr-ventures/kb-service at 87ed0ea2: tools/kbvote/kb_pg_start.sh, and in this template's PostArgs"
     },
     "paths": {
-      "/var/lib/postgresql/data": "reads /var/lib/postgresql/data as PGDATA in the stock postgres 17 image: docker-library/postgres 17/bookworm/Dockerfile:184"
+      "/var/lib/postgresql/data": "reads /var/lib/postgresql/data as PGDATA in the stock postgres 17 image: docker-library/postgres 17/bookworm/Dockerfile:184",
+      "/kb-start": "reads /kb-start in this template's PostArgs, which runs kb_pg_start.sh from it",
+      "/kbvote": "reads /kbvote for the permit file, the default KB_PERMIT_FILE in https://github.com/sdr-ventures/kb-service at 87ed0ea2: tools/kbvote/kb_pg_start.sh"
     }
   },
   "kw-ops": {

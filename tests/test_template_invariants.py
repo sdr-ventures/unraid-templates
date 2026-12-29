@@ -180,7 +180,8 @@ DOCKER_SOCKET_BY_DESIGN = frozenset({"kw-ops-proxy"})
 # (ExtraParams, operator-owned) runs it, and the PostArgs holds no shell expansion. kb-browser runs kb's
 # browser runner from its read-only Collector mount, so its PostArgs is `python /app/runner.py` (no expansion).
 # kb-learn runs the kb-service image's learning pass, so its PostArgs is `python -m kb_service.learn` (no expansion).
-POSTARGS_BY_DESIGN = frozenset({"gambit-loop", "kb-redis", "kb-litellm", "kb-browser", "kw-proxy", "kb-learn"})
+POSTARGS_BY_DESIGN = frozenset({"gambit-loop", "kb-redis", "kb-litellm", "kb-browser", "kw-proxy", "kb-learn",
+                                "kb-postgres"})
 
 # The privilege-posture rules are fleet policy, so a template that needs one is listed here
 # with the reason, and the entry is the review. An entry must name
