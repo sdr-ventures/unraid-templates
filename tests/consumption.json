@@ -216,7 +216,8 @@
     "paths": {
       "/backups": "reads /backups via app/settings.py:19 BACKUP_ROOT = \"/backups\", the read-only mount the backup folders are listed under (app/backups.py)",
       "/run/secrets/healthchecks-ro-key": "reads /run/secrets/healthchecks-ro-key as the default KW_OPS_HEALTHCHECKS_KEY_FILE (app/settings.py:119 names the path; the file is read at each refresh per docs/collector.md)",
-      "/data": "reads /data via app/state.py:27 DATA = \"/data\", the read-write mount for kw-ops-state.json (alert history, backup run times); without it the service logs state: OFF"
+      "/data": "reads /data via app/state.py:27 DATA = \"/data\", the read-write mount for kw-ops-state.json (alert history, backup run times); without it the service logs state: OFF",
+      "/maintenance": "reads /maintenance via app/settings.py:181 DEFAULT_MAINTENANCE_FOLDER at origin/dev 16a6276 (app/maintenance.py reads <host>.until there); absent means planned maintenance is never seen"
     },
     "declared_for": {
       "/run/secrets/kw-ops": "a later release than the pinned one: kw-ops app/watch.py SECRETS at origin/dev a10fed3 reads the alert-url and deadman-url files there (docs/alerting.md)"
